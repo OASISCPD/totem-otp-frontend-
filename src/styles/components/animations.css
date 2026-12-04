@@ -1,0 +1,1003 @@
+/* -------------------------------------------------------------------------- */
+/* COMPONENTS                                                                 */
+/* -------------------------------------------------------------------------- */
+
+/* Glass Panel - Strict adherence to Prompt */
+.glass-panel {
+  background: linear-gradient(145deg, rgba(30, 30, 30, 0.88), rgba(12, 12, 12, 0.82));
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  border-radius: 24px;
+  box-shadow:
+    14px 14px 28px rgba(0, 0, 0, 0.5),
+    -8px -8px 18px rgba(255, 255, 255, 0.04),
+    inset 2px 2px 1px rgba(255, 255, 255, 0.07),
+    inset -3px -3px 2px rgba(0, 0, 0, 0.34);
+}
+
+/* Action Button - Touch Optimized (No Hover) - Senior Friendly */
+.btn-action {
+  min-height: 72px; /* Base height for mobile */
+  @apply md:min-h-[100px]; /* Larger on totem */
+  border-radius: 16px;
+  @apply md:rounded-[24px];
+  font-weight: 800;
+  font-size: 1.2rem; /* Reasonable for mobile */
+  @apply md:text-[2rem]; /* Giant for totem */
+  letter-spacing: 0.05em;
+  transition:
+    transform 0.12s ease,
+    box-shadow 0.25s ease,
+    filter 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  @apply md:gap-6;
+  text-transform: uppercase;
+}
+
+/* Force children to be non-interactive so the button surface is a single hit target */
+.btn-action > * {
+  pointer-events: none;
+}
+
+/* Clickable Kiosk Card utility */
+.kiosk-clickable {
+  cursor: pointer;
+}
+.kiosk-clickable:active {
+  transform: scale(0.98);
+}
+.kiosk-clickable > * {
+  pointer-events: none;
+}
+
+/* Active State (Touch Feedback) */
+.btn-action:active {
+  transform: scale(0.965) translateY(1px);
+  filter: brightness(1.06);
+}
+
+.btn-primary {
+  background: linear-gradient(145deg, #7b0d6e, #4d0044);
+  color: #f8fafc; /* White Text */
+  border: 1px solid rgba(236, 180, 228, 0.12);
+  box-shadow:
+    14px 14px 24px rgba(0, 0, 0, 0.5),
+    -8px -8px 16px rgba(190, 98, 180, 0.18),
+    inset 2px 2px 0 rgba(244, 224, 241, 0.2),
+    inset -3px -3px 0 rgba(53, 0, 46, 0.4);
+}
+
+.btn-secondary {
+  background: linear-gradient(145deg, #1c1c1c, #121212);
+  color: #f8fafc;
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  box-shadow:
+    14px 14px 24px rgba(0, 0, 0, 0.48),
+    -8px -8px 16px rgba(255, 255, 255, 0.04),
+    inset 2px 2px 0 rgba(255, 255, 255, 0.05),
+    inset -3px -3px 0 rgba(0, 0, 0, 0.35);
+}
+
+.btn-success {
+  background: linear-gradient(145deg, #12c88e, #0f9f72);
+  color: #020617;
+  border: 1px solid rgba(195, 255, 232, 0.16);
+  box-shadow:
+    14px 14px 24px rgba(0, 0, 0, 0.45),
+    -8px -8px 16px rgba(120, 255, 205, 0.22),
+    inset 2px 2px 0 rgba(200, 255, 236, 0.2),
+    inset -3px -3px 0 rgba(0, 76, 52, 0.28);
+}
+
+.btn-success:active {
+  box-shadow:
+    8px 8px 18px rgba(0, 0, 0, 0.45),
+    inset 2px 2px 0 rgba(200, 255, 236, 0.2),
+    inset -3px -3px 0 rgba(0, 76, 52, 0.3);
+}
+
+/* -------------------------------------------------------------------------- */
+/* ANIMATIONS                                                                 */
+/* -------------------------------------------------------------------------- */
+
+/* Pulse Centered (Red) */
+@keyframes pulse-red {
+  0%,
+  100% {
+    transform: scale(0.992);
+    box-shadow:
+      0 24px 52px rgba(0, 0, 0, 0.58),
+      0 0 0 0 rgb(var(--brand-red-rgb) / 0.24),
+      inset 0 0 0 1px rgb(var(--brand-red-rgb) / 0.24);
+  }
+  50% {
+    transform: scale(1);
+    box-shadow:
+      0 26px 58px rgba(0, 0, 0, 0.62),
+      0 0 0 14px rgb(var(--brand-red-rgb) / 0),
+      inset 0 0 0 1px rgb(var(--brand-red-rgb) / 0.34);
+  }
+}
+.animate-pulse-red {
+  animation: pulse-red 2.6s ease-in-out infinite;
+}
+
+@keyframes pulse-sheen-red {
+  0%,
+  100% {
+    opacity: 0.75;
+    filter: saturate(0.95) brightness(0.98);
+  }
+  50% {
+    opacity: 1;
+    filter: saturate(1.08) brightness(1.06);
+  }
+}
+
+@keyframes sheen-drift-loop {
+  0% {
+    background-position: 8% 20%;
+  }
+  50% {
+    background-position: 92% 80%;
+  }
+  100% {
+    background-position: 8% 20%;
+  }
+}
+
+/* Glow-only Pulse (No Scale) */
+@keyframes pulse-glow {
+  0%,
+  100% {
+    box-shadow: 0 40px 100px rgb(var(--brand-red-rgb) / 0.6);
+  }
+  50% {
+    box-shadow: 0 40px 140px rgb(var(--brand-red-rgb) / 0.9);
+  }
+}
+.animate-pulse-glow {
+  animation: pulse-glow 2s infinite ease-in-out;
+}
+
+/* Tech Ring Spin */
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.animate-spin-slow {
+  animation: spin-slow 10s linear infinite;
+}
+
+/* Printing Animation (Eject Upwards) */
+@keyframes print-eject {
+  0% {
+    transform: translateY(100%);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+.animate-print-eject {
+  animation: print-eject 2.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+@keyframes scan-line-full {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(200%);
+    opacity: 0;
+  }
+}
+
+@keyframes loading-progress {
+  0% {
+    transform: translateX(-100%);
+  }
+  50% {
+    transform: translateX(100%);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+/* Printing Animation (Eject Downwards) - Fluid & Fast */
+@keyframes print-eject-down {
+  0% { 
+    transform: translateY(-100%) perspective(1000px); 
+    filter: brightness(0.85);
+    opacity: 0.9;
+  }
+  20% {
+    transform: translateY(-80%) perspective(1000px);
+    filter: brightness(0.92);
+    opacity: 1;
+  }
+  100% { 
+    transform: translateY(0) perspective(1000px); 
+    filter: brightness(1);
+  }
+}
+.animate-print-eject-down {
+  animation: print-eject-down 1.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  box-shadow:
+    inset 0 -15px 30px -5px rgba(0, 0, 0, 0.12),
+    0 40px 100px rgba(0, 0, 0, 0.6);
+}
+
+@keyframes print-eject-down-second {
+  0% {
+    transform: translateY(-88%) perspective(1000px);
+    filter: brightness(0.9);
+    opacity: 0.95;
+  }
+  100% {
+    transform: translateY(0) perspective(1000px);
+    filter: brightness(1);
+    opacity: 1;
+  }
+}
+.animate-print-eject-down-second {
+  animation: print-eject-down-second 1.05s cubic-bezier(0.24, 0.9, 0.3, 1) forwards;
+  box-shadow:
+    inset 0 -12px 26px -6px rgba(0, 0, 0, 0.1),
+    0 34px 84px rgba(0, 0, 0, 0.52);
+}
+
+@keyframes float-y {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-float-y {
+  animation: float-y 2.4s ease-in-out infinite;
+}
+
+@keyframes gradient-shift {
+  0%, 100% {
+    background-position: 35% 45%;
+  }
+  50% {
+    background-position: 65% 55%;
+  }
+}
+
+.animate-gradient-shift {
+  animation: gradient-shift 8s ease-in-out infinite;
+}
+
+@keyframes shimmer-sheen {
+  0% {
+    transform: translateX(-100%);
+  }
+  60%, 100% {
+    transform: translateX(200%);
+  }
+}
+
+.animate-shimmer-sheen {
+  animation: shimmer-sheen 7s ease-in-out infinite;
+}
+
+.success-header-shell {
+  width: 100%;
+  min-height: 18rem;
+  max-height: 18rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.success-header-shell__spacer {
+  width: 100%;
+  min-height: inherit;
+}
+
+.success-title, .success-subtitle {
+  transition: opacity 0.5s ease-in-out, transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+}
+
+.success-header-shell h1, .success-header-shell p {
+  will-change: opacity, transform;
+}
+
+/* Modal Animations */
+@keyframes overlay-show {
+  from {
+    opacity: 0;
+    backdrop-filter: blur(0px);
+  }
+  to {
+    opacity: 1;
+    backdrop-filter: blur(24px);
+  }
+}
+
+@keyframes content-show {
+  from {
+    opacity: 0;
+    transform: scale(0.85) translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-overlay-show {
+  animation: overlay-show 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-content-show {
+  animation: content-show 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes overlay-hide {
+  from {
+    opacity: 1;
+    backdrop-filter: blur(24px);
+  }
+  to {
+    opacity: 0;
+    backdrop-filter: blur(0px);
+  }
+}
+
+@keyframes content-hide {
+  from {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.85) translateY(40px);
+  }
+}
+
+.animate-overlay-hide {
+  animation: overlay-hide 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-content-hide {
+  animation: content-hide 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* ===================================================
+ * TIMER WIDGET - Phase 29 Premium Rewrite
+ * Principles: sharp, minimal, elegant, fluid
+ * ===================================================*/
+
+.timer-widget {
+  /* Fixed integer size - critical for pixel-perfect SVG rendering */
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Promote to own compositing layer so SVG renders at device pixel ratio */
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+}
+
+/* SVG ring - positioned to fill the entire widget */
+.timer-widget__ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  /* Counter-rotate so arc starts at 12 o'clock */
+  transform: rotate(-90deg);
+  overflow: visible;
+}
+
+/* Background track circle */
+.timer-widget__track {
+  stroke: rgba(0, 0, 0, 0.08);
+}
+
+.theme-dark .timer-widget__track {
+  stroke: rgba(255, 255, 255, 0.10);
+}
+
+/* Progress arc */
+.timer-widget__arc {
+  stroke: var(--brand-red-core);
+  /* Fluid transition - slightly longer than 1s tick to eliminate any stepping */
+  transition: stroke-dashoffset 1.15s linear;
+  will-change: stroke-dashoffset;
+}
+
+.timer-widget__arc--urgent {
+  stroke: var(--brand-red-bright);
+}
+
+/* Center label */
+.timer-widget__label {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1;
+  gap: 1px;
+}
+
+.timer-widget__number {
+  font-size: 1.25rem; /* 20px */
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  transition: color 0.5s;
+}
+
+@media (min-width: 768px) {
+  .timer-widget { width: 96px; height: 96px; }
+  .timer-widget__number { font-size: 1.5rem; }
+}
+
+.timer-widget__number--urgent {
+  animation: tw-number-pulse 1.2s ease-in-out infinite;
+}
+
+.timer-widget__unit {
+  font-size: 0.5rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  opacity: 0.38;
+  color: var(--text-primary);
+}
+
+.timer-widget {
+  background: linear-gradient(180deg, rgba(20, 23, 28, 0.96), rgba(9, 11, 14, 0.98));
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow:
+    0 14px 24px rgba(0, 0, 0, 0.34),
+    0 4px 8px rgba(0, 0, 0, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    inset 0 -4px 8px rgba(0, 0, 0, 0.3);
+}
+
+.timer-widget::before,
+.timer-widget::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.timer-widget::before {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.12) 0%,
+    rgba(255, 255, 255, 0.04) 18%,
+    rgba(255, 255, 255, 0) 38%
+  );
+}
+
+.timer-widget::after {
+  inset: 7px;
+  border-radius: 50%;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    inset 0 -6px 10px rgba(0, 0, 0, 0.24);
+}
+
+.timer-widget__track {
+  stroke: rgba(0, 0, 0, 0.08);
+}
+
+.theme-dark .timer-widget__track {
+  stroke: rgba(255, 255, 255, 0.1);
+}
+
+.timer-widget__label {
+  z-index: 3;
+}
+
+.timer-widget__ring {
+  z-index: 2;
+}
+
+.theme-light .timer-widget {
+  background: linear-gradient(180deg, rgba(252, 254, 255, 0.98), rgba(232, 239, 248, 0.96));
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  box-shadow:
+    0 12px 22px rgba(148, 163, 184, 0.18),
+    0 3px 6px rgba(148, 163, 184, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    inset 0 -4px 8px rgba(148, 163, 184, 0.12);
+}
+
+.theme-light .timer-widget::before {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.92) 0%,
+    rgba(255, 255, 255, 0.34) 18%,
+    rgba(255, 255, 255, 0) 40%
+  );
+}
+
+.theme-light .timer-widget::after {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.86),
+    inset 0 -6px 10px rgba(148, 163, 184, 0.12);
+}
+
+/* -- Finishing state (3 bounces) ------------------------------------------- */
+.timer-widget--finishing {
+  animation: tw-bounce 1.2s cubic-bezier(0.36, 0.07, 0.19, 0.97) 3;
+}
+
+/* -- Exit state (elegant fade-out after bounce) ---------------------------- */
+.timer-widget--exit {
+  animation: tw-exit 1.0s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  /* Cancel bounce when exit starts */
+  animation-iteration-count: 1;
+}
+
+/* -- Keyframes -------------------------------------------------------------- */
+@keyframes tw-number-pulse {
+  0%, 100% { color: var(--text-primary); }
+  50% { color: var(--brand-red-bright); }
+}
+
+@keyframes tw-bounce {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  25%       { transform: translate3d(0, -6px, 0) scale(1.04); }
+  50%       { transform: translate3d(0, 0, 0) scale(1); }
+  75%       { transform: translate3d(0, -3px, 0) scale(1.02); }
+}
+
+@keyframes tw-exit {
+  0%   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+  100% { opacity: 0; transform: translate3d(0, 4px, 0) scale(0.94); }
+}
+
+/* Timer widget override: circular + clear link */
+.timer-widget-stack {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+  z-index: 90;
+}
+
+.timer-widget {
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, rgba(20, 23, 28, 0.96), rgba(9, 11, 14, 0.98));
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow:
+    0 14px 24px rgba(0, 0, 0, 0.34),
+    0 4px 8px rgba(0, 0, 0, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    inset 0 -4px 8px rgba(0, 0, 0, 0.3);
+}
+
+.timer-widget:disabled {
+  cursor: default;
+}
+
+.timer-widget--disabled {
+  opacity: 0.8;
+}
+
+.timer-widget__ring {
+  width: 100%;
+  height: 100%;
+}
+
+.timer-widget__track {
+  stroke: rgba(255, 255, 255, 0.1);
+}
+
+.theme-light .timer-widget__track {
+  stroke: rgba(15, 23, 42, 0.14);
+}
+
+.timer-widget__arc {
+  stroke: var(--brand-red-core);
+  transition: stroke-dashoffset 1.15s linear;
+}
+
+.timer-widget__arc--urgent {
+  stroke: var(--brand-red-bright);
+}
+
+.timer-widget__label {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1;
+  gap: 1px;
+}
+
+.timer-widget__number {
+  font-size: 1.25rem;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  transition: color 0.5s;
+}
+
+.timer-widget__number--urgent {
+  animation: tw-number-pulse 1.2s ease-in-out infinite;
+}
+
+.timer-widget__unit {
+  font-size: 0.5rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  opacity: 0.42;
+  color: var(--text-primary);
+}
+
+.theme-light .timer-widget {
+  background: linear-gradient(180deg, rgba(252, 254, 255, 0.98), rgba(232, 239, 248, 0.96));
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  box-shadow:
+    0 12px 22px rgba(148, 163, 184, 0.18),
+    0 3px 6px rgba(148, 163, 184, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    inset 0 -4px 8px rgba(148, 163, 184, 0.12);
+}
+
+.timer-widget--home {
+  margin-top: 0;
+}
+
+@media (orientation: landscape) and (min-width: 1280px) {
+  .timer-widget--home.timer-widget-stack {
+    gap: 6px;
+  }
+
+  .timer-widget--home .timer-widget__clear-link {
+    min-height: 1.7rem;
+    padding: 0.2rem 0.72rem;
+    font-size: 0.68rem;
+  }
+}
+
+@media (orientation: portrait) {
+  .timer-widget-stack {
+    gap: 10px;
+    padding-bottom: 10px;
+  }
+
+  .timer-widget {
+    width: 84px !important;
+    height: 84px !important;
+  }
+
+  .timer-widget__clear-link {
+    min-height: 2rem;
+    padding: 0.3rem 0.9rem;
+  }
+}
+
+.timer-widget__clear-link {
+  border: 1px solid rgba(15, 23, 42, 0.2);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(241, 245, 249, 0.96));
+  color: #111111;
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1.1;
+  min-height: 1.9rem;
+  padding: 0.26rem 0.8rem;
+  border-radius: 999px;
+  box-shadow: none;
+  cursor: pointer;
+  transition: transform 180ms ease, box-shadow 180ms ease, opacity 180ms ease;
+  animation: timer-clear-hoverlike 1.8s ease-in-out infinite;
+  position: relative;
+  z-index: 91;
+}
+
+.timer-widget__clear-link:disabled {
+  opacity: 0.42;
+  cursor: default;
+  box-shadow: none;
+}
+
+.theme-light .timer-widget__clear-link {
+  border-color: rgba(15, 23, 42, 0.2);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.94), rgba(241, 245, 249, 0.96));
+  color: #111111;
+}
+
+.theme-dark .timer-widget__clear-link {
+  border-color: rgba(255, 255, 255, 0.24);
+  background: linear-gradient(180deg, rgba(30, 41, 59, 0.92), rgba(15, 23, 42, 0.96));
+  color: #f8fafc;
+}
+
+.timer-widget__clear-link:not(:disabled):hover {
+  transform: translateY(-1px);
+  box-shadow: none;
+}
+
+.timer-widget__clear-link:not(:disabled):active {
+  transform: scale(0.98);
+}
+
+@keyframes timer-clear-hoverlike {
+  0%,
+  100% {
+    transform: translateY(0);
+    box-shadow: none;
+  }
+  50% {
+    transform: translateY(-1px);
+    box-shadow: none;
+  }
+}
+
+
+/* Logo Styles - Project Illumination Refined as Chip */
+.logo-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  padding: 0.6rem 1.4rem;
+  border-radius: 1.4rem;
+  background: linear-gradient(180deg, #ffffff 0%, #f6f8fb 58%, #edf2f7 100%);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  box-shadow: 
+    0 10px 18px rgba(15, 23, 42, 0.08),
+    0 2px 6px rgba(15, 23, 42, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.82),
+    inset 0 -2px 0 rgba(148, 163, 184, 0.12);
+}
+
+.theme-dark .logo-chip {
+  background: linear-gradient(180deg, #1a1a1a 0%, #0b0b0b 56%, #060606 100%);
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  box-shadow: 
+    0 16px 28px rgba(0, 0, 0, 0.52),
+    0 3px 8px rgba(0, 0, 0, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.045),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.22);
+}
+
+.logo-sheen-overlay {
+  position: absolute;
+  inset: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.1) 14%,
+    rgba(255, 255, 255, 0.45) 24%,
+    rgba(255, 255, 255, 0.08) 36%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  pointer-events: none;
+  animation: none;
+  mix-blend-mode: screen;
+  opacity: 0.14;
+}
+
+.theme-dark .logo-sheen-overlay {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.04) 12%,
+    rgba(255, 255, 255, 0.08) 22%,
+    rgb(var(--brand-red-rgb) / 0.14) 34%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  opacity: 0.1;
+  mix-blend-mode: screen;
+}
+
+.logo-chip:hover .logo-sheen-overlay {
+  opacity: 0.45;
+}
+
+.logo-treatment {
+  filter: drop-shadow(0 0 10px rgb(var(--brand-red-rgb) / 0.15)) drop-shadow(0 4px 12px rgba(0, 0, 0, 0.1));
+}
+
+.logo-fallback {
+  color: #111827;
+  line-height: 1;
+}
+
+.theme-light .logo-treatment {
+  filter: drop-shadow(0 2px 8px rgba(107, 90, 69, 0.12)) drop-shadow(0 0 4px rgba(255, 255, 255, 0.4));
+}
+
+.theme-dark .logo-treatment {
+  filter: invert(1) brightness(2.5) contrast(1.1) drop-shadow(0 0 20px rgba(255, 255, 255, 0.25)) drop-shadow(0 0 8px rgba(255, 255, 255, 0.1));
+}
+
+.theme-dark .logo-fallback {
+  color: #f8fafc;
+}
+
+.logo-invert {
+  filter: invert(1) brightness(2.5) contrast(1.1);
+}
+
+/* Particles (Subtle floating) - RED */
+.particle {
+  position: absolute;
+  background: var(--brand-red-core);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.particle--ambient {
+  top: 100%;
+  opacity: 0.09;
+  animation: float-ambient 26s infinite linear;
+}
+
+.theme-dark .particle--ambient {
+  background: #c15ab5;
+  opacity: 0.24;
+  box-shadow:
+    0 0 5px rgba(193, 90, 181, 0.5),
+    0 0 12px rgba(193, 90, 181, 0.32),
+    0 0 20px rgba(193, 90, 181, 0.22);
+  filter: saturate(1.16) brightness(1.1);
+}
+
+.theme-light .particle--ambient {
+  opacity: 0.1;
+  box-shadow: none;
+  filter: none;
+}
+
+@keyframes float-ambient {
+  0% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.12;
+  }
+  82% {
+    opacity: 0.1;
+  }
+  100% {
+    transform: translate3d(42px, -115vh, 0);
+    opacity: 0;
+  }
+}
+
+/* Confetti - Mixed Red/Gold/Green */
+.confetti-piece {
+  position: absolute;
+  opacity: 0;
+  animation-name: fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+@keyframes fall {
+  0% {
+    transform: translateY(-5vh) rotate(0deg) translateX(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(110vh) rotate(720deg) translateX(15px);
+    opacity: 0;
+  }
+}
+
+/* Page Transition */
+@keyframes page-show {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-page-show {
+  animation: page-show 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Button Pulse Animation */
+@keyframes pulse-soft {
+  0%,
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgb(var(--brand-red-rgb) / 0.4);
+  }
+  50% {
+    transform: scale(1.02);
+    box-shadow: 0 0 20px 10px rgb(var(--brand-red-rgb) / 0.1);
+  }
+}
+
+.animate-pulse-soft {
+  animation: pulse-soft 2s infinite ease-in-out;
+}
+
+/* VIP join invitation — subtle branding pulse (non-member CTA).
+   Lives on a ::after pseudo so the button's own skeuomorphic box-shadow
+   (drop shadow + inset bevels) is never replaced, and so the animation
+   runs on the compositor via opacity/transform instead of repainting
+   box-shadow every frame. Amplitude is deliberately low: Sorteos owns
+   the hierarchy on Home, this only says "there's something here". */
+@keyframes vip-join-glow {
+  0%,
+  100% {
+    opacity: 0.5;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.92;
+    transform: scale(1.006);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kiosk-container .home-action-vip--join::after {
+    animation: none !important;
+    opacity: 0.7 !important;
+    transform: none !important;
+  }
+}
+
+/* Custom Scrollbar - More subtle for Kiosk */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 8px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 10px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+/* Interactive Feedback Refinements */
+.btn-action:active {
+  transform: scale(0.965) translateY(1px);
+  filter: brightness(1.08);
+}
+

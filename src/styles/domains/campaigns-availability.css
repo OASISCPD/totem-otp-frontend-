@@ -1,0 +1,62 @@
+/* Scroll gutters keep control shadows and keyboard focus inside the viewport. */
+.campaigns-availability-screen .campaigns-availability-scroll {
+  min-width: 0;
+  padding: 16px 16px 32px;
+  scroll-padding-block: 16px;
+}
+
+/* One rounded surface, without the global card's stacked bevels and glows. */
+.kiosk-container .campaigns-availability-screen .kiosk-raffle-campaign-card,
+.kiosk-container .campaigns-availability-screen .kiosk-raffle-campaign-card:active,
+.kiosk-container .campaigns-availability-screen .kiosk-raffle-empty-state {
+  border-radius: 16px !important;
+  box-shadow: none !important;
+  filter: none !important;
+  animation: none;
+  isolation: isolate;
+  overflow: visible;
+  background-clip: padding-box;
+}
+
+.kiosk-container .campaigns-availability-screen .kiosk-raffle-campaign-card::before,
+.kiosk-container .campaigns-availability-screen .kiosk-raffle-campaign-card::after {
+  content: none;
+}
+
+.campaigns-availability-screen .raffle-card-red-movement {
+  border-radius: inherit;
+  overflow: hidden;
+}
+
+.campaigns-availability-screen .campaigns-availability-card-content {
+  border-radius: inherit;
+}
+
+.campaigns-availability-screen .raffle-available-title,
+.campaigns-availability-screen .raffle-available-subtitle {
+  overflow-wrap: anywhere;
+}
+
+.campaigns-availability-screen .kiosk-history-animated-inner {
+  min-width: 0;
+}
+
+.campaigns-availability-screen .kiosk-history-animated-wrapper.open > .kiosk-history-animated-inner {
+  overflow: visible;
+}
+
+.campaigns-availability-screen .kiosk-history-list--flat {
+  padding: 6px;
+}
+
+@media (max-width: 639px) {
+  .campaigns-availability-screen .campaigns-availability-card-content {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 20px;
+  }
+
+  .campaigns-availability-screen .campaigns-availability-card-content > :last-child {
+    width: 100%;
+  }
+}

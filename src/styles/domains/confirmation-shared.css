@@ -1,0 +1,409 @@
+.kiosk-container .confirmation-screen {
+  --confirmation-ink: var(--ds-text-high, #f8fafc);
+  --confirmation-muted: #b9c4d2;
+  --confirmation-line: #495463;
+  --confirmation-surface: var(--ds-surface-raised, #20262e);
+  --confirmation-selected-surface: color-mix(in srgb, var(--brand-red-core) 16%, var(--confirmation-surface));
+}
+
+.kiosk-container.theme-light .confirmation-screen {
+  --confirmation-ink: #182332;
+  --confirmation-muted: #4b5b70;
+  --confirmation-line: #c3ccd7;
+  --confirmation-surface: #fff;
+  --confirmation-selected-surface: color-mix(in srgb, var(--brand-red-core) 6%, var(--confirmation-surface));
+}
+
+.kiosk-container .confirmation-screen .confirmation-title {
+  margin: 0 0 2rem !important;
+  text-align: left !important;
+  text-wrap: balance;
+}
+
+.kiosk-container .confirmation-screen .confirmation-title-line-primary,
+.kiosk-container .confirmation-screen .confirmation-title-line-secondary {
+  font-size: clamp(2rem, 4.8vw, 3.5rem) !important;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.12 !important;
+}
+
+.kiosk-container .confirmation-screen .confirmation-title-line-primary {
+  color: var(--confirmation-ink) !important;
+}
+
+.kiosk-container .confirmation-screen .confirmation-title-line-secondary {
+  margin-top: 0.3rem;
+  color: var(--brand-red-core) !important;
+}
+
+.kiosk-container .confirmation-screen .confirmation-info-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0 !important;
+  margin: 0 0 2rem !important;
+}
+
+.kiosk-container .confirmation-screen .confirmation-info-card {
+  display: grid !important;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  column-gap: 1rem !important;
+  row-gap: 0.4rem !important;
+  min-height: 0 !important;
+  padding: 0.875rem 0 !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--confirmation-line) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.kiosk-container .confirmation-screen .confirmation-info-card > .text-left {
+  display: contents;
+}
+
+.kiosk-container .confirmation-screen .confirmation-info-label {
+  grid-column: 2;
+  grid-row: 1;
+  margin-bottom: 0 !important;
+}
+
+.kiosk-container .confirmation-screen .confirmation-info-value,
+.kiosk-container .confirmation-screen .confirmation-awaiting-dni-copy {
+  grid-column: 2;
+  grid-row: 2;
+}
+
+.kiosk-container .confirmation-screen .confirmation-info-meta {
+  grid-column: 2;
+}
+
+.kiosk-container .confirmation-screen .confirmation-info-icon {
+  grid-column: 1;
+  grid-row: 2;
+  align-self: center;
+  width: 2.5rem !important;
+  height: 2.5rem !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  flex-shrink: 0;
+}
+
+.kiosk-container .confirmation-screen .confirmation-info-icon svg {
+  width: 1.5rem !important;
+  height: 1.5rem !important;
+  color: var(--confirmation-muted) !important;
+}
+
+.kiosk-container .confirmation-screen .confirmation-info-label {
+  margin-bottom: 0 !important;
+  font-size: 1rem !important;
+  font-weight: 600;
+  letter-spacing: 0 !important;
+  text-transform: none;
+  color: var(--confirmation-muted) !important;
+}
+
+.kiosk-container .confirmation-screen .confirmation-info-value {
+  font-size: clamp(1.35rem, 3.4vw, 2.5rem) !important;
+  font-weight: 700;
+  line-height: 1.2 !important;
+  color: var(--confirmation-ink) !important;
+  overflow-wrap: anywhere;
+}
+
+.kiosk-container .confirmation-screen .confirmation-prize-panel {
+  overflow: visible;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.kiosk-container .confirmation-screen .confirmation-prize-list {
+  padding: 6px;
+}
+
+.kiosk-container .confirmation-screen .confirmation-prize-heading {
+  margin: 0 0 1.25rem !important;
+  text-align: left !important;
+  font-size: clamp(1.6rem, 3vw, 2rem) !important;
+  color: var(--confirmation-ink) !important;
+}
+
+.kiosk-container .confirmation-screen .confirmation-prize-panel .confirmation-prize-option {
+  flex-shrink: 0;
+  box-sizing: border-box;
+  min-height: 6rem !important;
+  padding: 1.25rem !important;
+  border: 2px solid var(--confirmation-line) !important;
+  border-radius: 16px !important;
+  background: var(--confirmation-surface) !important;
+  box-shadow: none !important;
+  animation: none !important;
+  will-change: auto;
+}
+
+.kiosk-container .confirmation-screen .confirmation-prize-panel .confirmation-prize-option--selected {
+  border-color: var(--brand-red-core) !important;
+  background: var(--confirmation-selected-surface) !important;
+}
+
+.kiosk-container .confirmation-screen .confirmation-prize-option::before,
+.kiosk-container .confirmation-screen .confirmation-prize-option::after,
+.kiosk-container .confirmation-screen .confirmation-prize-option-icon::before,
+.kiosk-container .confirmation-screen .confirmation-prize-option-icon::after {
+  content: none !important;
+}
+
+.kiosk-container .confirmation-screen button.confirmation-prize-option {
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+@media (hover: hover) {
+  .kiosk-container .confirmation-screen button.confirmation-prize-option:hover {
+    border-color: var(--brand-red-core) !important;
+  }
+}
+
+.kiosk-container .confirmation-screen .confirmation-prize-option-icon {
+  width: 2.75rem !important;
+  height: 2.75rem !important;
+  flex-shrink: 0;
+  border: 2px solid var(--confirmation-line) !important;
+  border-radius: 50% !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  filter: none !important;
+  animation: none !important;
+  will-change: auto;
+}
+
+.kiosk-container .confirmation-screen .confirmation-prize-panel .confirmation-prize-option--selected .confirmation-prize-option-icon {
+  border-color: var(--brand-red-core) !important;
+  background: var(--brand-red-core) !important;
+}
+
+.kiosk-container .confirmation-screen .confirmation-prize-panel .confirmation-prize-option--selected .confirmation-prize-option-icon svg {
+  width: 1.4rem !important;
+  height: 1.4rem !important;
+  color: #fff !important;
+  filter: none;
+}
+
+.kiosk-container .confirmation-screen .confirmation-prize-option-label {
+  display: block !important;
+  overflow: visible !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere;
+  font-size: clamp(1.25rem, 3vw, 2rem) !important;
+  font-weight: 750;
+  letter-spacing: 0;
+  line-height: 1.2 !important;
+  color: var(--confirmation-ink) !important;
+}
+
+.kiosk-container .confirmation-screen .confirmation-prize-option-subtitle {
+  color: var(--confirmation-muted) !important;
+}
+
+.kiosk-container .confirmation-screen .confirmation-prize-option:focus-visible,
+.kiosk-container .confirmation-screen .confirmation-confirm-btn:focus-visible {
+  outline: 3px solid var(--confirmation-ink);
+  outline-offset: 4px;
+}
+
+.kiosk-container .confirmation-screen .confirmation-confirm-btn {
+  min-height: 5.5rem !important;
+  border-radius: 16px !important;
+}
+
+.kiosk-container .confirmation-screen .confirmation-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.5rem;
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+  border: 1px solid var(--confirmation-line);
+  border-radius: var(--ds-radius-card, 2rem);
+  background: var(--confirmation-surface);
+  color: var(--confirmation-ink);
+}
+
+.kiosk-container .confirmation-screen .confirmation-empty__title {
+  margin: 0;
+  font-size: clamp(1.625rem, 3.3vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.kiosk-container .confirmation-screen .confirmation-empty__detail {
+  margin: 0.75rem 0 0;
+  color: var(--confirmation-muted);
+  font-size: clamp(1.125rem, 2.3vw, 1.875rem);
+  line-height: 1.4;
+}
+
+.kiosk-container .confirmation-screen .confirmation-empty__back {
+  min-height: var(--touch-target, 5rem);
+  padding: 0.75rem 1.5rem;
+  border: 1px solid var(--confirmation-line);
+  border-radius: 12px;
+  font-size: clamp(1.25rem, 2vw, 1.625rem);
+  font-weight: 700;
+}
+
+.kiosk-container .confirmation-screen .confirmation-empty__back:focus-visible {
+  outline: 3px solid var(--confirmation-ink);
+  outline-offset: 4px;
+}
+
+.kiosk-container .confirmation-screen .confirmation-loading {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 2rem 0;
+  color: var(--confirmation-ink);
+}
+
+.kiosk-container .confirmation-screen .confirmation-loading__icon {
+  width: 2rem;
+  height: 2rem;
+  flex-shrink: 0;
+  animation: confirmation-loading-spin 900ms linear infinite;
+}
+
+.kiosk-container .confirmation-screen .confirmation-loading__title {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.kiosk-container .confirmation-screen .confirmation-loading__detail {
+  margin: 0.5rem 0 0;
+  font-size: 1.125rem;
+  line-height: 1.4;
+  color: var(--confirmation-muted);
+}
+
+@keyframes confirmation-loading-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Portrait kiosks: enlarge the decision area while keeping confirmation
+   anchored at the bottom, outside the scrolling prize content. */
+@media (min-width: 768px) and (orientation: portrait) {
+  .kiosk-container .confirmation-screen .confirmation-header {
+    margin-bottom: 1.5rem !important;
+  }
+
+  .kiosk-container .confirmation-screen .confirmation-main {
+    flex: 1 1 auto;
+    min-height: 0;
+    margin-top: 0;
+    padding-top: 1rem;
+    padding-bottom: 1rem !important;
+    overflow-y: auto !important;
+    scroll-padding-block: 1rem;
+  }
+
+  .kiosk-container .confirmation-screen .confirmation-layout {
+    min-height: 0;
+  }
+
+  .kiosk-container .confirmation-screen .confirmation-title-line-primary,
+  .kiosk-container .confirmation-screen .confirmation-title-line-secondary {
+    font-size: clamp(3rem, 5.6vw, 4rem) !important;
+  }
+
+  .kiosk-container .confirmation-screen .confirmation-info-value {
+    font-size: clamp(1.5rem, 3.2vw, 2.25rem) !important;
+  }
+
+  .kiosk-container .confirmation-screen .confirmation-title {
+    margin-bottom: 1.5rem !important;
+  }
+
+  .kiosk-container .confirmation-screen .confirmation-info-list {
+    margin-bottom: 2.5rem !important;
+  }
+
+  .kiosk-container .confirmation-screen .confirmation-prize-heading {
+    font-size: clamp(1.75rem, 3.5vw, 2.5rem) !important;
+  }
+
+  .kiosk-container .confirmation-screen .confirmation-prize-multi-hint {
+    text-align: left;
+    color: var(--confirmation-muted);
+    font-weight: 500;
+  }
+
+  .kiosk-container .confirmation-screen .confirmation-prize-list {
+    gap: 1rem;
+  }
+
+  .kiosk-container .confirmation-screen .confirmation-prize-panel .confirmation-prize-option {
+    min-height: 9rem !important;
+    padding: 1.75rem !important;
+  }
+
+  .kiosk-container .confirmation-screen .confirmation-prize-option-icon {
+    width: 3.5rem !important;
+    height: 3.5rem !important;
+  }
+
+  .kiosk-container .confirmation-screen .confirmation-prize-option-label {
+    font-size: clamp(1.5rem, 3.3vw, 2.25rem) !important;
+  }
+
+  .kiosk-container .confirmation-screen .confirmation-mobile-cta {
+    flex-shrink: 0;
+    margin-top: 1.5rem !important;
+    margin-bottom: 0;
+    padding-top: 0;
+    /* The fixed brand banner occupies 106px on portrait kiosk monitors. */
+    padding-bottom: calc(106px + 2rem + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  .kiosk-container .confirmation-screen .confirmation-confirm-btn {
+    min-height: 7rem !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kiosk-container .confirmation-screen .confirmation-loading__icon {
+    animation: none;
+  }
+}
+
+@media (min-width: 1280px) and (orientation: landscape) {
+  .kiosk-container .confirmation-screen .confirmation-layout {
+    align-items: start !important;
+    gap: 3rem;
+    height: auto;
+  }
+
+  .kiosk-container .confirmation-screen .confirmation-main {
+    overflow-y: auto !important;
+  }
+
+  .kiosk-container .confirmation-screen .confirmation-prize-column {
+    padding-top: 0;
+  }
+
+  .kiosk-container .confirmation-screen .confirmation-prize-panel {
+    height: auto !important;
+    max-height: none !important;
+  }
+
+  .kiosk-container .confirmation-screen .confirmation-prize-body {
+    overflow: visible;
+  }
+
+  .kiosk-container .confirmation-screen .confirmation-desktop-cta {
+    margin-top: 1.5rem;
+  }
+}

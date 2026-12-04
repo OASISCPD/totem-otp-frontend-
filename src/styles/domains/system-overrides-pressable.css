@@ -1,0 +1,179 @@
+/* Extracted from core: tactile press interactions */
+
+/* Final override: unified tactile press system */
+.kiosk-container .kiosk-pressable {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  position: relative;
+  transform: translate3d(0, 0, 0) scale(1);
+  will-change: transform, box-shadow, filter;
+  transition:
+    transform 180ms cubic-bezier(0.2, 0.82, 0.2, 1),
+    box-shadow 180ms cubic-bezier(0.2, 0.82, 0.2, 1),
+    filter 180ms ease,
+    background-color 180ms ease,
+    border-color 180ms ease;
+}
+
+.kiosk-container .kiosk-pressable[data-cooldown="true"] {
+  pointer-events: none;
+}
+
+.kiosk-container .kiosk-pressable:not(.theme-toggle-btn--rocker)[data-cooldown="true"] > svg:not(.kiosk-radiant-spinner):not(.kiosk-inline-loader-icon),
+.kiosk-container .kiosk-pressable:not(.theme-toggle-btn--rocker)[data-cooldown="true"] [class*="icon"]:not(.kiosk-radiant-spinner):not(.kiosk-inline-loader-icon) {
+  opacity: 0.2;
+  transition: opacity 140ms ease;
+}
+
+.kiosk-container .kiosk-pressable[data-cooldown="true"] > * {
+  transform: translateZ(0);
+}
+
+.kiosk-container .kiosk-pressable.kiosk-cta-with-loader[data-cooldown="true"]::before,
+.kiosk-container .kiosk-pressable.kiosk-cta-with-loader[data-cooldown="true"]::after {
+  content: none !important;
+}
+
+.kiosk-container .kiosk-pressable:not(.theme-toggle-btn--rocker)[data-cooldown="true"]::before,
+.kiosk-container .kiosk-pressable:not(.theme-toggle-btn--rocker)[data-cooldown="true"]::after {
+  content: none !important;
+}
+
+.kiosk-container .kiosk-pressable[data-cooldown="true"] .kiosk-inline-loader-icon {
+  opacity: 1 !important;
+}
+
+.kiosk-container .kiosk-pressable[data-cooldown="true"] .kiosk-radiant-spinner {
+  opacity: 1 !important;
+  color: rgba(255, 255, 255, 0.98) !important;
+  filter:
+    drop-shadow(0 0 10px rgba(255, 255, 255, 0.8))
+    drop-shadow(0 0 16px rgba(255, 255, 255, 0.5)) !important;
+}
+
+.kiosk-container .kiosk-pressable:active {
+  transform: translate3d(0, 3px, 0) scale(0.992) !important;
+  transition-duration: 110ms;
+}
+
+.kiosk-container .kiosk-pressable:active .kiosk-pressable__content {
+  transform: translateY(1px) scale(0.992);
+}
+
+.kiosk-container .home-hero-card .home-hero-image {
+  transform: scale(1.035);
+  transition: transform 320ms cubic-bezier(0.2, 0.82, 0.2, 1);
+}
+
+.kiosk-container .home-hero-card:hover .home-hero-image {
+  transform: scale(1.018);
+}
+
+.kiosk-container .home-hero-card:active .home-hero-image {
+  transform: scale(0.992) !important;
+}
+
+.kiosk-container .home-scan-zone.kiosk-pressable:active .home-scan-reader {
+  transform: translateY(2px) scale(0.986);
+}
+
+.kiosk-container .home-footer-help.kiosk-pressable:active .home-footer-help-icon {
+  transform: translateY(1px) scale(0.96);
+}
+
+.kiosk-container .theme-toggle-btn:not(.theme-toggle-btn--rocker).kiosk-pressable:active,
+.kiosk-container .confirmation-back-btn.kiosk-pressable:active,
+.kiosk-container .raffle-back-btn.kiosk-pressable:active,
+.kiosk-container .terms-modal-reject-btn.kiosk-pressable:active,
+.kiosk-container .manual-dni-modal-panel .kiosk-pressable--surface:active,
+.kiosk-container .home-footer-help.kiosk-pressable:active,
+.kiosk-container .home-guide-card.kiosk-pressable:active,
+.kiosk-container .home-hero-card.kiosk-pressable:active,
+.kiosk-container .home-scan-zone.kiosk-pressable:active,
+.kiosk-container .confirmation-prize-option.kiosk-pressable:active,
+.kiosk-container .raffle-available-card.kiosk-pressable:active {
+  box-shadow:
+    0 7px 12px rgba(2, 6, 12, 0.14),
+    0 2px 4px rgba(2, 6, 12, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.18) !important;
+  filter: saturate(0.98);
+}
+
+.kiosk-container .home-guide-card.kiosk-pressable:active {
+  transform: translate3d(0, 2px, 0) scale(0.995) !important;
+  box-shadow:
+    0 6px 10px rgba(2, 6, 12, 0.11),
+    0 2px 3px rgba(2, 6, 12, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.03),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.14) !important;
+  filter: saturate(0.99);
+}
+
+.kiosk-container .home-start-btn.kiosk-pressable:active,
+.kiosk-container .terms-modal-accept-btn.kiosk-pressable:active,
+.kiosk-container .help-modal-close-btn.kiosk-pressable:active,
+.kiosk-container .confirmation-confirm-btn.kiosk-pressable:active,
+.kiosk-container .manual-dni-modal-panel .kiosk-pressable--primary:active {
+  box-shadow:
+    0 8px 14px rgba(53, 0, 46, 0.16),
+    0 2px 4px rgba(53, 0, 46, 0.08),
+    inset 0 1px 0 rgba(250, 242, 248, 0.08),
+    inset 0 -1px 0 rgba(61, 0, 53, 0.16) !important;
+  filter: saturate(0.96);
+}
+
+.kiosk-container .raffle-available-card.kiosk-pressable:active .raffle-available-cta {
+  transform: translateY(1px) scale(0.986);
+  box-shadow:
+    0 7px 12px rgba(53, 0, 46, 0.15),
+    0 2px 4px rgba(53, 0, 46, 0.08),
+    inset 0 1px 0 rgba(250, 242, 248, 0.08),
+    inset 0 -1px 0 rgba(61, 0, 53, 0.14) !important;
+}
+
+.kiosk-container .confirmation-prize-option.kiosk-pressable:active .confirmation-prize-option-icon {
+  transform: translateY(1px) scale(0.96);
+}
+
+.kiosk-container.theme-light .theme-toggle-btn:not(.theme-toggle-btn--rocker).kiosk-pressable:active,
+.kiosk-container.theme-light .confirmation-back-btn.kiosk-pressable:active,
+.kiosk-container.theme-light .raffle-back-btn.kiosk-pressable:active,
+.kiosk-container.theme-light .terms-modal-reject-btn.kiosk-pressable:active,
+.kiosk-container.theme-light .manual-dni-modal-panel .kiosk-pressable--surface:active,
+.kiosk-container.theme-light .home-footer-help.kiosk-pressable:active,
+.kiosk-container.theme-light .home-guide-card.kiosk-pressable:active,
+.kiosk-container.theme-light .home-hero-card.kiosk-pressable:active,
+.kiosk-container.theme-light .home-scan-zone.kiosk-pressable:active,
+.kiosk-container.theme-light .confirmation-prize-option.kiosk-pressable:active,
+.kiosk-container.theme-light .raffle-available-card.kiosk-pressable:active {
+  box-shadow:
+    0 7px 12px rgba(148, 163, 184, 0.12),
+    0 2px 4px rgba(148, 163, 184, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    inset 0 -1px 0 rgba(148, 163, 184, 0.1) !important;
+}
+
+.kiosk-container.theme-light .home-guide-card.kiosk-pressable:active {
+  transform: translate3d(0, 2px, 0) scale(0.995) !important;
+  box-shadow:
+    0 6px 10px rgba(148, 163, 184, 0.1),
+    0 2px 3px rgba(148, 163, 184, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1px 0 rgba(148, 163, 184, 0.08) !important;
+}
+
+.kiosk-container.theme-light .home-start-btn.kiosk-pressable:active,
+.kiosk-container.theme-light .terms-modal-accept-btn.kiosk-pressable:active,
+.kiosk-container.theme-light .help-modal-close-btn.kiosk-pressable:active,
+.kiosk-container.theme-light .confirmation-confirm-btn.kiosk-pressable:active,
+.kiosk-container.theme-light .manual-dni-modal-panel .kiosk-pressable--primary:active,
+.kiosk-container.theme-light .raffle-available-card.kiosk-pressable:active .raffle-available-cta {
+  box-shadow:
+    0 8px 14px rgb(var(--brand-red-rgb) / 0.14),
+    0 2px 4px rgb(var(--brand-red-rgb) / 0.08),
+    inset 0 1px 0 rgba(251, 246, 249, 0.24),
+    inset 0 -1px 0 rgba(92, 18, 82, 0.1) !important;
+}
+
+

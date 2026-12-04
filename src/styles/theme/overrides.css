@@ -1,0 +1,678 @@
+/* -------------------------------------------------------------------------- */
+/* LIGHT MODE DESIGN SYSTEM (CANONICAL OVERRIDES)                             */
+/* -------------------------------------------------------------------------- */
+
+/* -------------------------------------------------------------------------- */
+/* DARK MODE CARD CONTRAST TUNING                                             */
+/* -------------------------------------------------------------------------- */
+.kiosk-container:not(.theme-light) {
+  --dark-card-0: #1a1a1a;
+  --dark-card-1: #0b0b0b;
+  --dark-card-2: #060606;
+  --dark-card-border: rgba(255, 255, 255, 0.03);
+  --dark-card-edge: rgba(255, 255, 255, 0.05);
+  --dark-card-inset: rgba(0, 0, 0, 0.5);
+  background:
+    radial-gradient(1200px 900px at 14% 8%, rgba(78, 85, 96, 0.18) 0%, rgba(14, 16, 20, 0) 62%),
+    radial-gradient(1000px 760px at 86% 90%, rgba(54, 58, 66, 0.14) 0%, rgba(12, 14, 17, 0) 60%),
+    linear-gradient(180deg, #090b0e 0%, #050607 52%, #030304 100%) !important;
+}
+
+/* Dark mode: soften generic white utility borders/rings */
+.theme-dark .border-white\/20,
+.theme-dark .border-white\/15,
+.theme-dark .border-white\/10,
+.theme-dark .border-white\/5,
+.theme-dark .border-white {
+  border-color: rgba(255, 255, 255, 0.04) !important;
+}
+
+.theme-dark .ring-white\/20,
+.theme-dark .ring-white\/15,
+.theme-dark .ring-white\/10,
+.theme-dark .ring-white\/5 {
+  --tw-ring-color: rgba(255, 255, 255, 0.05) !important;
+}
+
+.kiosk-container:not(.theme-light) .kiosk-card:not(.home-hero-scan-card),
+.kiosk-container:not(.theme-light) .home-hero-card:not(.home-hero-scan-card),
+.kiosk-container:not(.theme-light) .home-guide-card,
+.kiosk-container:not(.theme-light) .home-footer-info,
+.kiosk-container:not(.theme-light) .home-footer-help,
+.kiosk-container:not(.theme-light) .confirmation-info-card,
+.kiosk-container:not(.theme-light) .confirmation-prize-panel,
+.kiosk-container:not(.theme-light) .raffle-available-card,
+.kiosk-container:not(.theme-light) .terms-modal-panel,
+.kiosk-container:not(.theme-light) .manual-dni-modal-panel,
+.kiosk-container:not(.theme-light) .help-modal-panel,
+.kiosk-container:not(.theme-light) .error-modal-panel {
+  background: linear-gradient(156deg, var(--dark-card-0) 0%, var(--dark-card-1) 56%, var(--dark-card-2) 100%) !important;
+  border: 1px solid var(--dark-card-border) !important;
+  box-shadow:
+    16px 18px 34px rgba(0, 0, 0, 0.68),
+    -8px -8px 18px rgba(255, 255, 255, 0.03),
+    inset 1px 1px 0 var(--dark-card-edge),
+    inset -2px -2px 0 var(--dark-card-inset) !important;
+}
+
+.kiosk-container:not(.theme-light) .kiosk-card::before {
+  background: linear-gradient(
+    156deg,
+    rgba(255, 255, 255, 0.08) 0%,
+    rgba(255, 255, 255, 0.02) 26%,
+    rgba(0, 0, 0, 0) 52%
+  ) !important;
+}
+
+.kiosk-container:not(.theme-light) .kiosk-card::after {
+  box-shadow: inset 0 -14px 24px rgba(0, 0, 0, 0.32) !important;
+}
+
+/* Dark-specific scan zone treatment (state parity with light mode) */
+.kiosk-container:not(.theme-light) .home-scan-zone--idle.home-scan-treatment {
+  background:
+    radial-gradient(circle at 50% 30%, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.012) 42%, rgba(0, 0, 0, 0.22) 100%),
+    linear-gradient(162deg, rgba(20, 23, 28, 0.92) 0%, rgba(10, 12, 15, 0.96) 48%, rgba(5, 6, 7, 0.99) 100%) !important;
+  box-shadow:
+    0 16px 34px rgba(0, 0, 0, 0.68),
+    0 0 18px rgba(154, 48, 142, 0.12),
+    inset 0 0 0 1px rgba(176, 72, 164, 0.12),
+    inset 1px 1px 0 rgba(255, 255, 255, 0.02),
+    inset -2px -2px 0 rgba(0, 0, 0, 0.28) !important;
+}
+
+.kiosk-container:not(.theme-light) .home-scan-zone--scanned.home-scan-treatment {
+  background:
+    radial-gradient(circle at 50% 30%, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.012) 42%, rgba(0, 0, 0, 0.24) 100%),
+    linear-gradient(162deg, rgba(20, 23, 28, 0.92) 0%, rgba(10, 12, 15, 0.96) 48%, rgba(5, 6, 7, 0.99) 100%) !important;
+  box-shadow:
+    0 16px 34px rgba(0, 0, 0, 0.66),
+    0 0 16px rgba(138, 214, 180, 0.1),
+    inset 0 0 0 1px rgba(138, 214, 180, 0.1),
+    inset 1px 1px 0 rgba(255, 255, 255, 0.02),
+    inset -2px -2px 0 rgba(0, 0, 0, 0.28) !important;
+}
+
+.kiosk-container:not(.theme-light) .home-scan-zone-sheen {
+  background-size: 260% 260%;
+  mix-blend-mode: screen;
+  opacity: 0.84;
+  filter: saturate(1.04) brightness(0.96);
+}
+
+.kiosk-container:not(.theme-light) .home-scan-zone-sheen--idle {
+  background: linear-gradient(
+    150deg,
+    rgba(255, 255, 255, 0.1) 0%,
+    rgba(184, 88, 172, 0.16) 34%,
+    rgba(140, 34, 128, 0.18) 68%,
+    rgba(236, 180, 228, 0.1) 100%
+  ) !important;
+  animation: sheen-drift-loop 5.6s linear infinite, pulse-sheen-red 2s infinite ease-in-out !important;
+}
+
+.kiosk-container:not(.theme-light) .home-scan-zone-sheen--scanned {
+  background: linear-gradient(
+    150deg,
+    rgba(255, 255, 255, 0.08) 0%,
+    rgba(138, 214, 180, 0.12) 34%,
+    rgba(138, 214, 180, 0.14) 68%,
+    rgba(218, 240, 228, 0.08) 100%
+  ) !important;
+  animation: sheen-drift-loop 5.6s linear infinite !important;
+}
+
+.kiosk-container:not(.theme-light) .home-scan-reader--idle {
+  background: linear-gradient(154deg, #3b424c, #242a31) !important;
+  border: 1px solid rgba(176, 72, 164, 0.1) !important;
+  box-shadow:
+    0 24px 56px rgba(0, 0, 0, 0.64),
+    0 0 18px rgba(154, 48, 142, 0.18),
+    inset 0 0 0 1px rgba(176, 72, 164, 0.16),
+    inset 2px 2px 0 rgba(255, 255, 255, 0.02),
+    inset -3px -3px 0 rgba(0, 0, 0, 0.45) !important;
+}
+
+.kiosk-container:not(.theme-light) .home-scan-reader--scanned {
+  background: linear-gradient(154deg, #3a4340, #232b28) !important;
+  border: 1px solid rgba(138, 214, 180, 0.1) !important;
+  box-shadow:
+    0 24px 56px rgba(0, 0, 0, 0.62),
+    0 0 14px rgba(138, 214, 180, 0.12),
+    inset 0 0 0 1px rgba(138, 214, 180, 0.12),
+    inset 2px 2px 0 rgba(255, 255, 255, 0.02),
+    inset -3px -3px 0 rgba(0, 0, 0, 0.45) !important;
+}
+
+.app-bg-orb--top {
+  background: rgba(0, 0, 0, 0.35);
+}
+
+.app-bg-orb--bottom {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.kiosk-container.theme-light {
+  --light-bg-0: #f7f9fc;
+  --light-bg-1: #edf2f8;
+  --light-bg-2: #e5ebf4;
+  --light-surface-0: #fdfefe;
+  --light-surface-1: #f2f6fb;
+  --light-surface-soft: rgba(243, 248, 255, 0.92);
+  --light-text-high: #0f172a;
+  --light-text-mid: #334155;
+  --light-text-muted: #5d6d82;
+  --light-border: rgba(255, 255, 255, 0.68);
+  --light-border-soft: rgba(148, 163, 184, 0.26);
+  --light-shadow-elev: 10px 10px 24px rgba(71, 85, 105, 0.11);
+  --light-shadow-inset:
+    inset 1px 1px 0 rgba(255, 255, 255, 0.92),
+    inset -1px -1px 0 rgba(148, 163, 184, 0.16);
+  --light-overlay: rgba(15, 23, 42, 0.22);
+  --light-red-strong: var(--brand-red-core);
+  --light-red-mid: rgb(var(--brand-red-rgb) / 0.82);
+  --light-red-soft: rgb(var(--brand-red-rgb) / 0.16);
+
+  background:
+    radial-gradient(1200px 900px at 12% 6%, rgba(255, 255, 255, 0.76) 0%, rgba(255, 255, 255, 0) 66%),
+    radial-gradient(1100px 820px at 84% 88%, rgba(218, 228, 240, 0.44) 0%, rgba(218, 228, 240, 0) 64%),
+    linear-gradient(180deg, var(--light-bg-0) 0%, var(--light-bg-1) 52%, var(--light-bg-2) 100%) !important;
+  color: var(--light-text-high);
+}
+
+.theme-light .app-bg-orb--top {
+  background: rgba(135, 156, 183, 0.15);
+}
+
+.theme-light .app-bg-orb--bottom {
+  background: rgba(255, 255, 255, 0.36);
+}
+
+.theme-light .kiosk-page {
+  color: var(--light-text-high);
+}
+
+.theme-light .kiosk-card,
+.theme-light .home-hero-card,
+.theme-light .home-guide-card,
+.theme-light .home-footer-info,
+.theme-light .home-footer-help,
+.theme-light .confirmation-info-card,
+.theme-light .confirmation-prize-panel,
+.theme-light .raffle-available-card,
+.theme-light .terms-modal-panel,
+.theme-light .manual-dni-modal-panel,
+.theme-light .help-modal-panel,
+.theme-light .error-modal-panel {
+  background: linear-gradient(155deg, var(--light-surface-0), var(--light-surface-1)) !important;
+  border: 1px solid var(--light-border) !important;
+  box-shadow: var(--light-shadow-elev), var(--light-shadow-inset) !important;
+}
+
+.theme-light .kiosk-header-text,
+.theme-light .text-white,
+.theme-light .text-text-high {
+  color: var(--light-text-high) !important;
+  text-shadow: none !important;
+}
+
+.theme-light .kiosk-subtext,
+.theme-light .text-text-muted,
+.theme-light .text-gray-500,
+.theme-light .text-gray-400,
+.theme-light .text-gray-300,
+.theme-light .text-white\/70,
+.theme-light .text-white\/60,
+.theme-light .text-white\/40 {
+  color: var(--light-text-muted) !important;
+}
+
+.theme-light .bg-navy-950,
+.theme-light .bg-navy-900,
+.theme-light .bg-navy-900\/90,
+.theme-light .bg-navy-900\/80,
+.theme-light .bg-navy-900\/60,
+.theme-light .bg-navy-900\/50,
+.theme-light .bg-navy-900\/40,
+.theme-light .bg-navy-900\/20,
+.theme-light .bg-navy-900\/5,
+.theme-light .bg-navy-800,
+.theme-light .bg-navy-800\/80 {
+  background-color: var(--light-surface-soft) !important;
+}
+
+.theme-light .border-white\/20,
+.theme-light .border-white\/15,
+.theme-light .border-white\/10,
+.theme-light .border-white\/5 {
+  border-color: var(--light-border-soft) !important;
+}
+
+.theme-light .btn-secondary,
+.theme-light .theme-toggle-btn:not(.theme-toggle-btn--rocker),
+.theme-light .terms-modal-reject-btn {
+  background: linear-gradient(145deg, #f7faff, #e9f0f8) !important;
+  color: var(--light-text-high) !important;
+  border: 1px solid var(--light-border) !important;
+  box-shadow:
+    8px 8px 16px rgba(71, 85, 105, 0.1),
+    inset 1px 1px 0 rgba(255, 255, 255, 0.9),
+    inset -1px -1px 0 rgba(148, 163, 184, 0.15) !important;
+}
+
+.theme-light .btn-primary,
+.theme-light .home-start-btn,
+.theme-light .terms-modal-accept-btn,
+.theme-light .confirmation-confirm-btn,
+.theme-light .raffle-available-cta,
+.theme-light .manual-dni-modal-panel button.bg-brand-red {
+  background: var(--brand-gradient-cta) !important;
+  border-color: rgba(255, 255, 255, 0.28) !important;
+  color: #ffffff !important;
+  box-shadow:
+    0 12px 26px rgb(var(--brand-red-rgb) / 0.24),
+    inset 1px 1px 0 rgba(247, 232, 245, 0.22),
+    inset -1px -1px 0 rgba(72, 9, 9, 0.2) !important;
+}
+
+.theme-light .btn-primary *,
+.theme-light .home-start-btn *,
+.theme-light .terms-modal-accept-btn *,
+.theme-light .confirmation-confirm-btn *,
+.theme-light .raffle-available-cta *,
+.theme-light .manual-dni-modal-panel button.bg-brand-red * {
+  color: #ffffff !important;
+}
+
+.theme-light .terms-modal-overlay,
+.theme-light .manual-dni-modal-overlay,
+.theme-light .help-modal-overlay,
+.theme-light .error-modal-overlay {
+  background: var(--light-overlay) !important;
+}
+
+.theme-light .processing-overlay {
+  background: rgba(246, 250, 255, 0.96) !important;
+}
+
+.theme-light .terms-modal-content {
+  color: var(--light-text-mid) !important;
+}
+
+.theme-light .terms-modal-footer {
+  background: linear-gradient(160deg, rgba(236, 244, 252, 0.96), rgba(228, 237, 247, 0.94)) !important;
+  border-top: 1px solid var(--light-border) !important;
+}
+
+.theme-light .terms-modal-note {
+  color: var(--light-text-muted) !important;
+  opacity: 0.88 !important;
+}
+
+.theme-light .manual-dni-modal-panel input {
+  background: #e6edf6 !important;
+  color: var(--light-text-high) !important;
+  border-color: rgba(100, 116, 139, 0.48) !important;
+  box-shadow:
+    0 4px 10px rgba(71, 85, 105, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.86),
+    inset 0 -1px 0 rgba(148, 163, 184, 0.2) !important;
+}
+
+.theme-light .manual-dni-modal-panel input.bg-navy-950 {
+  background: #e6edf6 !important;
+}
+
+.theme-light .manual-dni-modal-panel input::placeholder {
+  color: rgba(51, 65, 85, 0.7) !important;
+}
+
+.theme-light .manual-dni-modal-panel button:disabled {
+  background: linear-gradient(145deg, #e9eef4, #dde5ef) !important;
+  color: rgba(71, 85, 105, 0.62) !important;
+  border-color: rgba(148, 163, 184, 0.2) !important;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.7) !important;
+}
+
+.theme-light .manual-dni-loading-overlay {
+  background: rgba(244, 250, 255, 0.96) !important;
+}
+
+.theme-light .manual-dni-loading-title {
+  color: var(--light-text-high) !important;
+}
+
+.theme-light .manual-dni-loading-subtitle {
+  color: rgb(var(--brand-red-rgb) / 0.76) !important;
+}
+
+.theme-light .home-hero-card img,
+.theme-light .raffle-available-card img {
+  opacity: 0.5 !important;
+  filter: saturate(0.9) brightness(1.03);
+}
+
+/* Hero translucency so ambient particles are visible behind it */
+.home-hero-card {
+  background: linear-gradient(
+    156deg,
+    rgba(20, 24, 30, 0.56) 0%,
+    rgba(11, 13, 17, 0.46) 56%,
+    rgba(7, 8, 10, 0.4) 100%
+  ) !important;
+}
+
+.home-hero-card::before {
+  opacity: 0.28;
+}
+
+.home-hero-card::after {
+  opacity: 0.24;
+}
+
+.home-hero-image {
+  opacity: 0.34;
+  filter: saturate(0.72) contrast(0.9) brightness(0.66);
+}
+
+.theme-dark .home-hero-image {
+  opacity: 0.26 !important;
+  filter: saturate(0.62) contrast(0.86) brightness(0.56) !important;
+}
+
+.theme-light .home-hero-card {
+  background: linear-gradient(
+    156deg,
+    rgba(253, 254, 254, 0.64) 0%,
+    rgba(242, 246, 251, 0.56) 56%,
+    rgba(236, 243, 250, 0.5) 100%
+  ) !important;
+}
+
+.theme-light .home-hero-image {
+  opacity: 0.3 !important;
+  filter: saturate(0.74) brightness(0.9) contrast(0.9) !important;
+}
+
+.theme-light .home-hero-dim {
+  background: rgba(15, 23, 42, 0.1) !important;
+}
+
+.theme-light .home-hero-gradient,
+.theme-light .raffle-available-overlay {
+  background: linear-gradient(
+    to top,
+    rgba(237, 245, 253, 0.92),
+    rgba(237, 245, 253, 0.55),
+    rgba(237, 245, 253, 0.14)
+  ) !important;
+}
+
+.theme-light .home-scan-treatment {
+  box-shadow:
+    9px 9px 20px rgba(71, 85, 105, 0.1),
+    inset 1px 1px 0 rgba(255, 255, 255, 0.9),
+    inset -1px -1px 0 rgba(148, 163, 184, 0.13) !important;
+}
+
+.theme-light .home-scan-treatment:hover {
+  box-shadow:
+    10px 10px 22px rgba(71, 85, 105, 0.12),
+    inset 1px 1px 0 rgba(255, 255, 255, 0.92),
+    inset -1px -1px 0 rgba(148, 163, 184, 0.15) !important;
+}
+
+.theme-light .home-scan-zone--idle.home-scan-treatment {
+  background: radial-gradient(
+    circle at 50% 35%,
+    rgb(var(--brand-red-rgb) / 0.09),
+    rgba(255, 255, 255, 0) 72%
+  ) !important;
+  box-shadow:
+    0 12px 24px rgba(71, 85, 105, 0.11),
+    0 0 18px rgb(var(--brand-red-rgb) / 0.12),
+    inset 0 0 0 1px rgb(var(--brand-red-rgb) / 0.09),
+    inset 1px 1px 0 rgba(255, 255, 255, 0.84),
+    inset -2px -2px 0 rgba(148, 163, 184, 0.14) !important;
+}
+
+.theme-light .home-scan-zone--scanned.home-scan-treatment {
+  box-shadow:
+    0 12px 24px rgba(71, 85, 105, 0.1),
+    0 0 20px rgba(16, 185, 129, 0.11),
+    inset 0 0 0 1px rgba(16, 185, 129, 0.1),
+    inset 1px 1px 0 rgba(255, 255, 255, 0.84),
+    inset -2px -2px 0 rgba(148, 163, 184, 0.14) !important;
+}
+
+.theme-light .home-scan-reader--idle {
+  background: linear-gradient(150deg, #f7f1f7, #eadfea) !important;
+  animation: pulse-red 2s infinite !important;
+  border: 1px solid rgb(var(--brand-red-rgb) / 0.12) !important;
+  box-shadow:
+    0 16px 30px rgba(65, 40, 62, 0.14),
+    0 0 14px rgb(var(--brand-red-rgb) / 0.1),
+    inset 0 0 0 1px rgb(var(--brand-red-rgb) / 0.18),
+    inset 1px 1px 0 rgba(255, 255, 255, 0.86),
+    inset -2px -2px 0 rgba(87, 45, 81, 0.1) !important;
+}
+
+.theme-light .home-scan-reader--idle svg {
+  color: var(--brand-red-core) !important;
+  opacity: 0.82 !important;
+}
+
+.theme-light .home-start-btn.home-scan-treatment:not(.opacity-60) {
+  box-shadow:
+    0 14px 30px rgb(var(--brand-red-rgb) / 0.24),
+    0 0 22px rgb(var(--brand-red-rgb) / 0.16),
+    inset 1px 1px 0 rgba(247, 232, 245, 0.2),
+    inset -1px -1px 0 rgba(72, 9, 9, 0.2) !important;
+}
+
+.theme-light .raffle-back-btn {
+  background: linear-gradient(145deg, #f4f8fd, #e7eef7) !important;
+  border-color: var(--light-border) !important;
+  color: var(--light-text-high) !important;
+}
+
+.theme-light .confirmation-back-btn {
+  background: linear-gradient(145deg, #f2f7fd, #e6edf6) !important;
+  border-color: var(--light-border) !important;
+}
+
+.theme-light .confirmation-overline,
+.theme-light .confirmation-info-card .text-gray-500 {
+  color: var(--light-text-muted) !important;
+}
+
+.theme-light .confirmation-info-card {
+  border-left: 8px solid var(--light-red-strong) !important;
+}
+
+.theme-light .confirmation-info-card::before,
+.theme-light .confirmation-info-card::after {
+  display: none !important;
+}
+
+.theme-light .confirmation-info-icon {
+  background: linear-gradient(145deg, #f4f8fd, #e8eef7) !important;
+  border: 1px solid rgb(var(--brand-red-rgb) / 0.22);
+}
+
+.theme-light .confirmation-info-icon svg,
+.theme-light .confirmation-prize-heading,
+.theme-light .text-brand-red {
+  color: var(--light-red-strong) !important;
+}
+
+.theme-light .confirmation-prize-option--idle {
+  background: linear-gradient(155deg, #f7fbff, #edf3fa) !important;
+  border-color: var(--light-border) !important;
+}
+
+.theme-light .confirmation-prize-option--idle .confirmation-prize-option-icon {
+  background: #f9fcff !important;
+  border-color: rgba(148, 163, 184, 0.36) !important;
+}
+
+.theme-light .confirmation-prize-option--selected {
+  background: linear-gradient(155deg, rgb(var(--brand-red-rgb) / 0.2), rgb(var(--brand-red-rgb) / 0.12)) !important;
+  border-color: var(--light-red-strong) !important;
+  box-shadow: 0 0 12px rgb(var(--brand-red-rgb) / 0.1), var(--light-shadow-elev) !important;
+}
+
+.theme-light .confirmation-prize-option--selected .confirmation-prize-option-label {
+  color: var(--light-text-high) !important;
+}
+
+.theme-light .error-modal-panel .text-gray-400,
+.theme-light .help-modal-panel .text-gray-400 {
+  color: var(--light-text-muted) !important;
+}
+
+.theme-light .error-modal-panel .bg-white\/5,
+.theme-light .help-modal-panel .bg-black\/40 {
+  background: rgba(236, 244, 252, 0.86) !important;
+  border-color: var(--light-border) !important;
+}
+
+.theme-light .error-modal-panel button,
+.theme-light .help-modal-panel button {
+  color: var(--light-text-high);
+}
+
+/* Keep high contrast on danger/primary red actions inside light modals */
+.theme-light .error-modal-panel button.bg-brand-red,
+.theme-light .error-modal-panel button.bg-brand-red *,
+.theme-light .help-modal-panel button.bg-brand-red,
+.theme-light .help-modal-panel button.bg-brand-red * {
+  color: #ffffff !important;
+}
+
+.theme-light .success-printer-shell {
+  background: linear-gradient(180deg, #eef4fb, #dde7f2) !important;
+  border-color: rgba(255, 255, 255, 0.75) !important;
+  box-shadow:
+    0 22px 44px rgba(71, 85, 105, 0.14),
+    inset 1px 1px 0 rgba(255, 255, 255, 0.95),
+    inset -1px -1px 0 rgba(148, 163, 184, 0.18) !important;
+}
+
+.theme-light .success-printer-tray {
+  background: rgba(71, 85, 105, 0.28) !important;
+}
+
+.theme-light .success-printer-slot {
+  background: rgba(15, 23, 42, 0.22) !important;
+}
+
+.theme-light .success-close-btn {
+  background: linear-gradient(145deg, #eef4fb, #e2eaf4) !important;
+  color: var(--light-text-high) !important;
+  border: 1px solid var(--light-border) !important;
+}
+
+/* Touch UX: full visual area is always actionable */
+button,
+[role="button"],
+.kiosk-clickable {
+  touch-action: manipulation;
+}
+
+button > *,
+[role="button"] > *,
+.kiosk-clickable > * {
+  pointer-events: none;
+}
+
+/* Remove warm/floral cast on secondary buttons in light mode */
+.theme-light .btn-secondary,
+.theme-light .theme-toggle-btn:not(.theme-toggle-btn--rocker),
+.theme-light .terms-modal-reject-btn,
+.theme-light .confirmation-back-btn,
+.theme-light .raffle-back-btn,
+.theme-light .success-close-btn,
+.theme-light .manual-dni-modal-panel button[type="button"] {
+  background: linear-gradient(145deg, #f2f7fd, #e6eef8) !important;
+  border-color: rgba(255, 255, 255, 0.74) !important;
+  color: var(--light-text-high) !important;
+}
+
+/* Final hero translucency override (must win over previous layered rules) */
+.kiosk-container.theme-dark .home-hero-card.home-scan-treatment.kiosk-card:not(.home-hero-scan-card),
+.kiosk-container:not(.theme-light) .home-hero-card.home-scan-treatment.kiosk-card:not(.home-hero-scan-card) {
+  background: linear-gradient(
+    156deg,
+    rgba(22, 26, 32, 0.22) 0%,
+    rgba(10, 12, 15, 0.16) 56%,
+    rgba(5, 6, 8, 0.12) 100%
+  ) !important;
+  backdrop-filter: blur(1.2px) saturate(1.02) !important;
+  -webkit-backdrop-filter: blur(1.2px) saturate(1.02) !important;
+}
+
+.kiosk-container.theme-light .home-hero-card.home-scan-treatment.kiosk-card {
+  background: linear-gradient(
+    156deg,
+    rgba(253, 254, 254, 0.46) 0%,
+    rgba(242, 246, 251, 0.38) 56%,
+    rgba(236, 243, 250, 0.32) 100%
+  ) !important;
+  backdrop-filter: blur(1.2px) saturate(1.02) !important;
+  -webkit-backdrop-filter: blur(1.2px) saturate(1.02) !important;
+}
+
+.kiosk-container .home-hero-card.home-scan-treatment.kiosk-card::before {
+  opacity: 0.05 !important;
+}
+
+.kiosk-container .home-hero-card.home-scan-treatment.kiosk-card::after {
+  opacity: 0.05 !important;
+}
+
+.kiosk-container .home-hero-card .home-hero-image {
+  opacity: 0.2 !important;
+  filter: saturate(0.68) contrast(0.88) brightness(0.58) !important;
+}
+
+.kiosk-container.theme-dark .home-hero-card .home-hero-image,
+.kiosk-container:not(.theme-light) .home-hero-card .home-hero-image {
+  opacity: 0.3 !important;
+  filter: saturate(0.8) contrast(0.92) brightness(0.72) !important;
+}
+
+.kiosk-container.theme-light .home-hero-card .home-hero-image {
+  opacity: 0.24 !important;
+  filter: saturate(0.78) contrast(0.92) brightness(0.84) !important;
+}
+
+.kiosk-container .home-hero-card .home-hero-dim {
+  background: rgba(2, 6, 12, 0.02) !important;
+}
+
+.kiosk-container .home-hero-card .home-hero-gradient {
+  background: linear-gradient(
+    to top,
+    rgba(2, 6, 12, 0.1),
+    rgba(2, 6, 12, 0.04),
+    rgba(2, 6, 12, 0)
+  ) !important;
+}
+
+
+/* ============================================================
+   HERO SCAN CARD — texto siempre blanco y bold (gana sobre todo)
+   Especificidad: 3 clases > cualquier regla previa de tema
+   ============================================================ */
+.kiosk-container .home-hero-scan-card .hero-text-title {
+  color: #ffffff !important;
+  font-weight: 900 !important;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35) !important;
+}
+
+.kiosk-container .home-hero-scan-card .hero-text-body {
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  opacity: 0.92;
+}

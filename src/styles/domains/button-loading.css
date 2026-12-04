@@ -1,0 +1,39 @@
+/* A visible spinner owns the loading treatment, independently of tap cooldown. */
+.kiosk-container button:not(.home-action-btn):has(.kiosk-radiant-spinner) {
+  background-image:
+    linear-gradient(rgb(0 0 0 / 20%), rgb(0 0 0 / 20%)),
+    var(--brand-gradient-cta) !important;
+}
+
+.kiosk-container .home-action-btn .home-action-arrow {
+  color: #fff !important;
+  opacity: 1;
+  transition: filter 140ms ease;
+}
+
+.kiosk-container .home-action-btn:active .home-action-arrow,
+.kiosk-container .home-action-btn[data-cooldown="true"] .home-action-arrow {
+  filter:
+    drop-shadow(0 0 4px rgb(255 255 255 / 70%))
+    drop-shadow(0 0 8px rgb(255 255 255 / 40%));
+}
+
+/* Keep the loading foreground bright without changing each home tile's surface. */
+.kiosk-container .home-action-btn:has(.kiosk-radiant-spinner) {
+  opacity: 1;
+}
+
+.kiosk-container .home-action-btn:has(.kiosk-radiant-spinner) .home-action-vip-icon {
+  opacity: 0.65;
+}
+
+/* Override icon colors supplied by individual screens in either theme. */
+.kiosk-container button .kiosk-radiant-spinner,
+.kiosk-container button[data-cooldown="true"] .kiosk-radiant-spinner {
+  color: #fff !important;
+  opacity: 1 !important;
+  flex-shrink: 0;
+  filter:
+    drop-shadow(0 0 4px rgb(255 255 255 / 70%))
+    drop-shadow(0 0 8px rgb(255 255 255 / 40%)) !important;
+}

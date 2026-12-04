@@ -1,0 +1,186 @@
+/* Extracted from 500-cleanup-final.css: Home toggle + micro-overrides */
+.kiosk-container .home-start-title {
+  font-size: clamp(1.75rem, 1vw + 1.35rem, 2.75rem);
+  line-height: 1.02;
+}
+
+/* ── Rocker Toggle: Flawless Cinematic Slider (Anti-Spam) ────────────── */
+
+/* Track Container */
+.kiosk-container .theme-toggle-btn--rocker {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 124px;
+  height: 56px;
+  border-radius: 28px;
+  padding: 4px;
+  cursor: pointer;
+  background-color: #111;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.5);
+  /* Pure cinematic 800ms transition */
+  transition: background-color 800ms cubic-bezier(0.4, 0, 0.2, 1), border-color 800ms cubic-bezier(0.4, 0, 0.2, 1), box-shadow 800ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@media (min-width: 768px) {
+  .kiosk-container .theme-toggle-btn--rocker {
+    width: 156px;
+    height: 68px;
+    border-radius: 34px;
+    padding: 6px;
+  }
+}
+
+/* HARD LOCK interaction during cooldown so rapid rapid clicks cannot break slide */
+.kiosk-container .theme-toggle-btn--rocker[data-cooldown="true"] {
+  pointer-events: none !important;
+}
+
+/* Icon Containers */
+.kiosk-container .theme-toggle-btn--rocker .theme-toggle-btn__side {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 50%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Icons - Snappy 800ms fade */
+.kiosk-container .theme-toggle-btn--rocker .theme-toggle-btn__icon {
+  position: relative;
+  z-index: 2;
+  font-size: 1.25rem;
+  transition: color 800ms cubic-bezier(0.4, 0, 0.2, 1), opacity 800ms cubic-bezier(0.4, 0, 0.2, 1), filter 800ms cubic-bezier(0.4, 0, 0.2, 1), transform 800ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@media (min-width: 768px) {
+  .kiosk-container .theme-toggle-btn--rocker .theme-toggle-btn__icon {
+    font-size: 1.55rem;
+  }
+}
+
+/* ── The Sliding Pill ── */
+.kiosk-container .theme-toggle-btn--rocker::before {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  bottom: 4px;
+  width: calc(50% - 4px);
+  border-radius: 24px;
+  z-index: 1; 
+  will-change: transform, background-color, box-shadow;
+  transform: translateX(0);
+  /* The legendary 800ms completely fluid glide */
+  transition: transform 800ms cubic-bezier(0.4, 0, 0.2, 1), background-color 800ms cubic-bezier(0.4, 0, 0.2, 1), box-shadow 800ms cubic-bezier(0.4, 0, 0.2, 1), border-color 800ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.kiosk-container .theme-toggle-btn--rocker::after {
+  content: "";
+  display: block;
+  position: absolute;
+  top: -24px;
+  right: -24px;
+  bottom: -24px;
+  left: -24px;
+  z-index: 10;
+}
+
+@media (min-width: 768px) {
+  .kiosk-container .theme-toggle-btn--rocker::before {
+    top: 6px;
+    left: 6px;
+    bottom: 6px;
+    width: calc(50% - 6px);
+    border-radius: 28px;
+  }
+}
+
+/* ╔══════════════════════════════════════════════════════════════════╗
+   ║  DARK MODE: Deep space                                           ║
+   ╚══════════════════════════════════════════════════════════════════╝ */
+
+.kiosk-container .theme-toggle-btn--rocker.theme-toggle-btn--dark {
+  background-color: #0f0f13; 
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.9);
+  border-color: rgba(255, 255, 255, 0.04);
+}
+
+.kiosk-container .theme-toggle-btn--rocker.theme-toggle-btn--dark::before {
+  transform: translateX(100%);
+  background-color: #222227; 
+  box-shadow: 
+    -3px 0 10px rgba(0,0,0,0.6),
+    inset 0 1px 0 rgba(255,255,255,0.08); 
+  border: 1px solid rgba(255,255,255,0.05);
+}
+
+.kiosk-container .theme-toggle-btn--rocker.theme-toggle-btn--dark .theme-toggle-btn__side--sun .theme-toggle-btn__icon {
+  color: #64748b; 
+  opacity: 0.3;
+}
+
+.kiosk-container .theme-toggle-btn--rocker.theme-toggle-btn--dark .theme-toggle-btn__side--moon .theme-toggle-btn__icon {
+  color: #f8fafc; 
+  opacity: 1;
+  filter: drop-shadow(0 0 8px rgba(255,255,255,0.3));
+  transform: scale(1.1);
+}
+
+/* ╔══════════════════════════════════════════════════════════════════╗
+   ║  LIGHT MODE: Mineral silver                                      ║
+   ╚══════════════════════════════════════════════════════════════════╝ */
+
+.kiosk-container .theme-toggle-btn--rocker.theme-toggle-btn--light {
+  background-color: #e2e8f0; 
+  box-shadow: inset 0 2px 6px rgba(15, 23, 42, 0.15);
+  border-color: rgba(0, 0, 0, 0.05);
+}
+
+.kiosk-container .theme-toggle-btn--rocker.theme-toggle-btn--light::before {
+  transform: translateX(0);
+  background-color: #ffffff; 
+  box-shadow: 
+    3px 0 10px rgba(15, 23, 42, 0.15),
+    inset 0 -1px 0 rgba(0,0,0,0.02);
+  border: 1px solid rgba(255,255,255,0.5);
+}
+
+/* MATCHING the Moon's brilliant scale/glow behavior exactly, but in red */
+.kiosk-container .theme-toggle-btn--rocker.theme-toggle-btn--light .theme-toggle-btn__side--sun .theme-toggle-btn__icon {
+  color: var(--brand-red-core); 
+  opacity: 1;
+  filter: drop-shadow(0 0 8px rgb(var(--brand-red-rgb) / 0.45));
+  transform: scale(1.1);
+}
+
+.kiosk-container .theme-toggle-btn--rocker.theme-toggle-btn--light .theme-toggle-btn__side--moon .theme-toggle-btn__icon {
+  color: #94a3b8; 
+  opacity: 0.6;
+}
+
+/* Absolutely no transforms on press */
+.kiosk-container .theme-toggle-btn--rocker.theme-toggle-btn--light.kiosk-pressable:active,
+.kiosk-container .theme-toggle-btn--rocker.theme-toggle-btn--dark.kiosk-pressable:active {
+  box-shadow: inset 0 2px 6px rgba(15, 23, 42, 0.15) !important;
+}
+.kiosk-container .theme-toggle-btn--rocker.theme-toggle-btn--dark.kiosk-pressable:active {
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.9) !important;
+}
+
+
+.kiosk-container .home-guide-copy {
+  font-size: clamp(0.96rem, 0.24vw + 0.9rem, 1.06rem);
+}
+
+.kiosk-container .home-guide-status {
+  font-size: 0.88rem;
+}
+
+

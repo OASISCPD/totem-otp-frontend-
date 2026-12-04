@@ -1,0 +1,257 @@
+@font-face {
+  font-family: "Gotham Medium";
+  src: url("/assets/fonts/Gotham%20Medium.otf") format("opentype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Gotham Bold";
+  src: url("/assets/fonts/Gotham%20Bold.otf") format("opentype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Bison Bold";
+  src: url("/assets/fonts/Bison%20Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Open Sans";
+  src: url("/assets/fonts/OpenSans-Medium.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Open Sans";
+  src: url("/assets/fonts/OpenSans-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Open Sans";
+  src: url("/assets/fonts/OpenSans-ExtraBold.ttf") format("truetype");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+dialog {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  width: auto;
+  height: auto;
+  max-width: none;
+  max-height: none;
+  overflow: visible;
+}
+
+:root {
+  /* Kiosk Variables */
+  --touch-target: 80px;
+  --header-height: 80px;
+  --brand-red-rgb: 103 0 90;
+  --brand-red-bright-rgb: 140 27 125;
+  --brand-red-core: rgb(var(--brand-red-rgb));
+  --brand-red-bright: rgb(var(--brand-red-bright-rgb));
+  --brand-gradient-cta: linear-gradient(145deg, var(--brand-red-bright), var(--brand-red-core));
+  --brand-gradient-footer: linear-gradient(180deg, rgb(var(--brand-red-rgb) / 0.96) 0%, var(--brand-red-core) 52%, rgb(var(--brand-red-rgb) / 0.84) 100%);
+  --brand-hero-gradient: linear-gradient(155deg, #A31E24 0%, #6E1116 100%);
+  --brand-green-core: #10b981;
+  --font-campaign: "Bison Bold", "Gotham Bold", "Segoe UI", Arial, sans-serif;
+  --font-display: "Gotham Bold", "Gotham Medium", "Segoe UI", Arial, sans-serif;
+  --font-body: "Gotham Bold", "Gotham Medium", "Segoe UI", Arial, sans-serif;
+  --lh-title-short: 0.96;
+  --lh-body: 1.35;
+  --lh-label: 1.2;
+  --surface-0: #121212;
+  --surface-1: #1a1a1a;
+  --surface-2: #222222;
+  --edge-soft: #2a2a2a;
+  --edge-highlight: #3a3a3a;
+  --shadow-deep: rgba(0, 0, 0, 0.55);
+  --shadow-mid: rgba(0, 0, 0, 0.35);
+  --highlight-soft: rgba(255, 255, 255, 0.06);
+  --ds-radius-card: 2rem;
+  --ds-radius-panel: 2.5rem;
+  --ds-radius-button: 1.6rem;
+}
+
+.kiosk-container.theme-light {
+  --brand-red-rgb: 103 0 90;
+  --brand-red-bright-rgb: 140 27 125;
+  --brand-red-core: rgb(var(--brand-red-rgb));
+  --brand-red-bright: rgb(var(--brand-red-bright-rgb));
+  --brand-gradient-cta: linear-gradient(145deg, #7b0d6e, var(--brand-red-core));
+  --brand-gradient-footer: linear-gradient(180deg, #7b0d6e 0%, var(--brand-red-core) 52%, #4d0044 100%);
+  --brand-hero-gradient: linear-gradient(155deg, #7b0d6e 0%, #4d0044 100%);
+  --ds-accent: var(--brand-red-core);
+}
+
+.kiosk-container.theme-dark,
+.kiosk-container:not(.theme-light) {
+  --brand-red-rgb: 172 0 218;
+  --brand-red-bright-rgb: 215 71 255;
+  --brand-red-core: rgb(var(--brand-red-rgb));
+  --brand-red-bright: rgb(var(--brand-red-bright-rgb));
+  --brand-gradient-cta: linear-gradient(145deg, var(--brand-red-bright), var(--brand-red-core));
+  --brand-gradient-footer: linear-gradient(180deg, rgb(var(--brand-red-bright-rgb) / 0.95) 0%, var(--brand-red-core) 56%, rgb(var(--brand-red-rgb) / 0.82) 100%);
+  --brand-hero-gradient: linear-gradient(155deg, #9c1b8a 0%, #4d0044 100%);
+  --ds-accent: var(--brand-red-core);
+}
+
+/* Domain-driven brand variants */
+.kiosk-container.brand-nca.theme-light {
+  --brand-red-rgb: 103 0 90;
+  --brand-red-bright-rgb: 140 27 125;
+  --brand-red-core: rgb(var(--brand-red-rgb));
+  --brand-red-bright: rgb(var(--brand-red-bright-rgb));
+  --brand-gradient-cta: linear-gradient(145deg, #7b0d6e, var(--brand-red-core));
+  --brand-gradient-footer: linear-gradient(180deg, #7b0d6e 0%, var(--brand-red-core) 52%, #4d0044 100%);
+  --brand-hero-gradient: linear-gradient(155deg, #7b0d6e 0%, #4d0044 100%);
+  --ds-accent: var(--brand-red-core);
+  --font-campaign: "Open Sans", "Gotham Bold", "Segoe UI", Arial, sans-serif;
+  --font-display: "Open Sans", "Gotham Bold", "Segoe UI", Arial, sans-serif;
+  --font-body: "Open Sans", "Gotham Bold", "Segoe UI", Arial, sans-serif;
+}
+
+.kiosk-container.brand-nca.theme-dark,
+.kiosk-container.brand-nca:not(.theme-light) {
+  --brand-red-rgb: 172 0 218;
+  --brand-red-bright-rgb: 215 71 255;
+  --brand-red-core: rgb(var(--brand-red-rgb));
+  --brand-red-bright: rgb(var(--brand-red-bright-rgb));
+  --brand-gradient-cta: linear-gradient(145deg, var(--brand-red-bright), var(--brand-red-core));
+  --brand-gradient-footer: linear-gradient(180deg, rgb(var(--brand-red-bright-rgb) / 0.95) 0%, var(--brand-red-core) 56%, rgb(var(--brand-red-rgb) / 0.82) 100%);
+  --brand-hero-gradient: linear-gradient(155deg, #9c1b8a 0%, #4d0044 100%);
+  --ds-accent: var(--brand-red-core);
+  --font-campaign: "Open Sans", "Gotham Bold", "Segoe UI", Arial, sans-serif;
+  --font-display: "Open Sans", "Gotham Bold", "Segoe UI", Arial, sans-serif;
+  --font-body: "Open Sans", "Gotham Bold", "Segoe UI", Arial, sans-serif;
+}
+
+.kiosk-container.brand-oasis.theme-light {
+  --brand-red-rgb: 153 27 27;
+  --brand-red-bright-rgb: 185 28 28;
+  --brand-red-core: rgb(var(--brand-red-rgb));
+  --brand-red-bright: rgb(var(--brand-red-bright-rgb));
+  --brand-gradient-cta: linear-gradient(145deg, #b91c1c, var(--brand-red-core));
+  --brand-gradient-footer: linear-gradient(180deg, #b91c1c 0%, var(--brand-red-core) 52%, #7f1d1d 100%);
+  --brand-hero-gradient: linear-gradient(155deg, #A31E24 0%, #6E1116 100%);
+  --ds-accent: var(--brand-red-core);
+}
+
+.kiosk-container.brand-oasis.theme-dark,
+.kiosk-container.brand-oasis:not(.theme-light) {
+  --brand-red-rgb: 153 27 27;
+  --brand-red-bright-rgb: 185 28 28;
+  --brand-red-core: rgb(var(--brand-red-rgb));
+  --brand-red-bright: rgb(var(--brand-red-bright-rgb));
+  --brand-gradient-cta: linear-gradient(145deg, #b91c1c, var(--brand-red-core));
+  --brand-gradient-footer: linear-gradient(180deg, #b91c1c 0%, var(--brand-red-core) 52%, #7f1d1d 100%);
+  --brand-hero-gradient: linear-gradient(155deg, #b91c1c 0%, #7f1d1d 100%);
+  --ds-accent: var(--brand-red-core);
+}
+
+/* -- Environment Bloom: subtle theme crossfade ----------------------------- */
+body, 
+.kiosk-container {
+  transition: background-color 700ms ease-out, 
+              color 700ms ease-out,
+              background 700ms ease-out;
+}
+.kiosk-card {
+  transition: background-color 700ms ease-out, 
+              border-color 700ms ease-out, 
+              box-shadow 700ms ease-out;
+}
+/* -------------------------------------------------------------------------- */
+
+
+
+
+/* -------------------------------------------------------------------------- */
+/* GLOBAL RESET & KIOSK BASE                                                  */
+/* -------------------------------------------------------------------------- */
+body {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: #0b0b0b;
+  color: #f8fafc;
+  font-family: var(--font-body);
+  line-height: var(--lh-body);
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: pan-x pan-y; /* Prevent pinch-zoom, allow pan */
+
+  /* Desktop Background centering */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100vw;
+  height: 100vh;
+}
+
+#root {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Hide number input spinners */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+/* Main Container - 1080x1920 Totem Simulation */
+.kiosk-container {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 10% 12%, #1a1a1a 0%, #121212 40%, #0d0d0d 100%),
+    var(--surface-0);
+
+  /* DEFAULT (Mobile/Real Kiosk) */
+  width: 100%;
+  height: 100%;
+
+  /* Desktop Totem Preview - Only on large landscape screens */
+  @media (min-width: 1200px) and (orientation: landscape) {
+    width: 100vw;
+    height: 100vh;
+    position: fixed; /* Fixed to avoid scroll issues */
+    left: 0;
+    top: 0;
+    flex-shrink: 0;
+    z-index: 1000;
+  }
+}

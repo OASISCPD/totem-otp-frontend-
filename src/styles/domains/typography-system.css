@@ -1,0 +1,536 @@
+/* Extracted from 500-cleanup-final.css: global typography normalization */
+/* Typography normalization: prioritize Gotham Bold across UI */
+.kiosk-container .kiosk-header-text {
+  font-family: var(--font-body) !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.015em !important;
+}
+
+.kiosk-container .kiosk-subtext {
+  font-family: var(--font-body) !important;
+  font-weight: 700 !important;
+  line-height: 1.32;
+}
+
+.kiosk-container .terms-modal-panel h2,
+.kiosk-container .manual-dni-modal-panel h2,
+.kiosk-container .error-modal-badge span,
+.kiosk-container .error-modal-panel h1,
+.kiosk-container .error-modal-panel p,
+.kiosk-container .terms-modal-reject-btn,
+.kiosk-container .terms-modal-accept-btn,
+.kiosk-container .manual-dni-cancel-btn,
+.kiosk-container .manual-dni-confirm-btn,
+.kiosk-container .help-modal-close-btn,
+.kiosk-container .error-modal-retry-btn,
+.kiosk-container .error-modal-secondary-btn {
+  font-family: var(--font-body) !important;
+}
+
+.kiosk-container .terms-modal-title {
+  font-weight: 700 !important;
+  letter-spacing: 0.012em !important;
+  line-height: 1.08 !important;
+}
+
+.kiosk-container .terms-modal-reject-btn,
+.kiosk-container .terms-modal-accept-btn,
+.kiosk-container .manual-dni-cancel-btn,
+.kiosk-container .manual-dni-confirm-btn,
+.kiosk-container .help-modal-close-btn,
+.kiosk-container .error-modal-retry-btn,
+.kiosk-container .error-modal-secondary-btn {
+  font-weight: 700 !important;
+  letter-spacing: 0.08em !important;
+}
+
+.kiosk-container .manual-dni-input {
+  font-family: var(--font-body) !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.12em !important;
+}
+
+.kiosk-container .confirmation-screen .confirmation-overline,
+.kiosk-container .confirmation-screen .confirmation-title,
+.kiosk-container .confirmation-screen .confirmation-prize-heading,
+.kiosk-container .confirmation-screen .confirmation-prize-option-label,
+.kiosk-container .confirmation-screen .confirmation-confirm-btn span,
+.kiosk-container .confirmation-screen .confirmation-info-value {
+  font-family: var(--font-body) !important;
+  font-weight: 700 !important;
+}
+
+.kiosk-container .confirmation-screen .confirmation-info-label {
+  font-family: var(--font-body) !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.12em !important;
+  text-transform: uppercase;
+}
+
+.kiosk-container .confirmation-screen .confirmation-title-line-primary {
+  color: var(--ds-text-high) !important;
+}
+
+.kiosk-container .confirmation-screen .confirmation-title-line-secondary {
+  color: var(--ds-accent, var(--brand-red-core)) !important;
+}
+
+.kiosk-container .raffle-greeting {
+  font-family: var(--font-body) !important;
+  font-weight: 500 !important;
+  font-size: clamp(2.4rem, 1.6vw + 1.9rem, 4.05rem);
+  letter-spacing: 0.008em !important;
+  line-height: 1.02;
+  text-transform: none !important;
+}
+
+.kiosk-container .raffle-greeting-name {
+  font-family: var(--font-body) !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.008em !important;
+  text-transform: none !important;
+}
+
+.kiosk-container .raffle-greeting-subtitle {
+  margin: 0;
+  font-family: var(--font-body) !important;
+  font-size: clamp(1.2rem, 0.6vw + 1.02rem, 1.85rem);
+  font-weight: 500 !important;
+  letter-spacing: 0.006em;
+  line-height: 1.28;
+}
+
+.kiosk-container .raffle-available-card {
+  background: linear-gradient(115deg, #0f131a 0%, #07090d 58%, #030407 100%) !important;
+}
+
+.kiosk-container .raffle-available-content {
+  align-items: flex-start !important;
+  text-align: left !important;
+}
+
+.kiosk-container .raffle-available-title {
+  margin: 0;
+  font-family: var(--font-campaign) !important;
+  font-size: clamp(2.1rem, 1.28vw + 1.32rem, 3.1rem);
+  font-weight: 700 !important;
+  letter-spacing: 0.02em;
+  line-height: 1.02;
+  text-transform: uppercase;
+  color: #f8fafc;
+  text-shadow: 0 3px 14px rgba(0, 0, 0, 0.45);
+}
+
+.kiosk-container .raffle-available-subtitle {
+  margin: 0;
+  font-family: var(--font-campaign) !important;
+  font-size: clamp(1.12rem, 0.42vw + 0.98rem, 1.56rem);
+  font-weight: 500 !important;
+  letter-spacing: 0.008em;
+  line-height: 1.26;
+  text-transform: none !important;
+  color: #f8fafc;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.42);
+}
+
+.kiosk-container .raffle-movements-title {
+  margin: 0;
+  font-family: var(--font-body) !important;
+  font-size: clamp(1.34rem, 0.46vw + 1.18rem, 1.8rem);
+  font-weight: 600 !important;
+  letter-spacing: 0.04em !important;
+  text-transform: uppercase !important;
+  color: rgba(148, 163, 184, 0.88) !important;
+  line-height: 1.02;
+}
+
+.kiosk-container .kiosk-raffle-campaign-card--enabled {
+  border-color: rgb(var(--brand-red-rgb) / 0.2) !important;
+  box-shadow:
+    0 18px 34px rgba(0, 0, 0, 0.32),
+    0 0 0 1px rgb(var(--brand-red-rgb) / 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.24) !important;
+}
+
+.kiosk-container .raffle-history-row {
+  border-radius: 1.55rem !important;
+}
+
+.kiosk-container .kiosk-history-readonly-badge {
+  color: rgba(226, 232, 240, 0.68) !important;
+  background: rgba(148, 163, 184, 0.08) !important;
+  border-color: rgba(148, 163, 184, 0.16) !important;
+  backdrop-filter: blur(10px);
+}
+
+.kiosk-container .kiosk-history-list .kiosk-raffle-history-row--readonly {
+  background: rgba(0, 0, 0, 0.34) !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+  box-shadow:
+    0 10px 24px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.03) !important;
+  filter: saturate(0.74);
+  padding: 1.45rem 1.6rem !important;
+}
+
+.kiosk-container .kiosk-history-list--flat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  max-height: clamp(18rem, 44vh, 34rem);
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-color: rgb(var(--brand-red-rgb) / 0.34) rgba(255, 255, 255, 0.05);
+  scrollbar-gutter: auto;
+  scrollbar-width: thin;
+  border-radius: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
+@media (orientation: portrait) {
+  .kiosk-container .kiosk-history-list--flat {
+    max-height: clamp(28rem, 58vh, 46rem);
+  }
+}
+
+.kiosk-container .kiosk-history-list--flat::-webkit-scrollbar {
+  width: 0.38rem;
+}
+
+.kiosk-container .kiosk-history-list--flat::-webkit-scrollbar-track {
+  background: transparent;
+  border-radius: 999px;
+}
+
+.kiosk-container .kiosk-history-list--flat::-webkit-scrollbar-thumb {
+  background: rgb(var(--brand-red-rgb) / 0.32);
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background-clip: content-box;
+}
+
+.kiosk-container .kiosk-history-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1.25rem;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  margin: 0;
+  padding: 0.95rem 1.1rem;
+  border-radius: 12px;
+  border-bottom: 0;
+  background: var(--ds-surface-raised, #171c25) !important;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: none !important;
+  filter: none !important;
+  cursor: default;
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 300ms cubic-bezier(0.4, 0, 0.2, 1),
+    transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.kiosk-container .kiosk-history-animated-wrapper:not(.open) .kiosk-history-item {
+  opacity: 0;
+  transform: translateY(-8px);
+}
+
+.kiosk-container .kiosk-history-animated-wrapper.open .kiosk-history-item {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.kiosk-container .kiosk-history-item:hover {
+  box-shadow: none !important;
+}
+
+.kiosk-container .kiosk-history-item:last-child {
+  border-bottom-width: 1px;
+}
+
+.kiosk-container .kiosk-history-item__main {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: 0.9rem;
+}
+
+.kiosk-container .kiosk-history-item__marker {
+  display: flex;
+  width: 2.45rem;
+  height: 2.45rem;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  color: rgb(var(--brand-red-rgb) / 0.86);
+  background:
+    radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.12), transparent 40%),
+    rgb(var(--brand-red-rgb) / 0.1);
+  border: 1px solid rgb(var(--brand-red-rgb) / 0.18);
+  box-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.kiosk-container .kiosk-history-item__marker svg {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+/* Staggered entrance for history items */
+.kiosk-container .kiosk-history-animated-wrapper.open .kiosk-history-item:nth-child(1) { transition-delay: 40ms; }
+.kiosk-container .kiosk-history-animated-wrapper.open .kiosk-history-item:nth-child(2) { transition-delay: 80ms; }
+.kiosk-container .kiosk-history-animated-wrapper.open .kiosk-history-item:nth-child(3) { transition-delay: 120ms; }
+.kiosk-container .kiosk-history-animated-wrapper.open .kiosk-history-item:nth-child(4) { transition-delay: 160ms; }
+.kiosk-container .kiosk-history-animated-wrapper.open .kiosk-history-item:nth-child(5) { transition-delay: 200ms; }
+.kiosk-container .kiosk-history-animated-wrapper.open .kiosk-history-item:nth-child(6) { transition-delay: 240ms; }
+.kiosk-container .kiosk-history-animated-wrapper.open .kiosk-history-item:nth-child(7) { transition-delay: 280ms; }
+.kiosk-container .kiosk-history-animated-wrapper.open .kiosk-history-item:nth-child(8) { transition-delay: 320ms; }
+.kiosk-container .kiosk-history-animated-wrapper.open .kiosk-history-item:nth-child(9) { transition-delay: 360ms; }
+.kiosk-container .kiosk-history-animated-wrapper.open .kiosk-history-item:nth-child(10) { transition-delay: 400ms; }
+
+.kiosk-container .kiosk-history-item__copy {
+  min-width: 0;
+  text-align: left;
+}
+
+.kiosk-container .kiosk-history-item__meta {
+  display: grid;
+  justify-items: end;
+  gap: 0.12rem;
+  flex-shrink: 0;
+  text-align: right;
+}
+
+.kiosk-container .kiosk-history-empty-state {
+  padding: 2.25rem 1.5rem;
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.kiosk-container .raffle-history-campaign {
+  margin: 0;
+  font-family: var(--font-body) !important;
+  font-size: clamp(1.55rem, 0.62vw + 1.34rem, 2.2rem);
+  font-weight: 700 !important;
+  letter-spacing: 0.002em;
+  line-height: 1.12;
+  text-transform: none !important;
+  color: #e5e7eb;
+}
+
+.kiosk-container .kiosk-history-list .raffle-history-campaign {
+  color: rgba(226, 232, 240, 0.78) !important;
+  font-size: clamp(1.04rem, 0.28vw + 0.96rem, 1.28rem);
+  font-weight: 600 !important;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.kiosk-container .raffle-history-prize {
+  margin: 0;
+  font-family: var(--font-body) !important;
+  font-size: clamp(1.18rem, 0.38vw + 1.05rem, 1.5rem);
+  font-weight: 700 !important;
+  letter-spacing: 0.003em;
+  line-height: 1.2;
+  text-transform: none !important;
+  color: var(--brand-red-core) !important;
+}
+
+.kiosk-container .kiosk-history-list .raffle-history-prize {
+  color: rgb(var(--brand-red-rgb) / 0.82) !important;
+  font-size: clamp(0.86rem, 0.14vw + 0.8rem, 1rem);
+  font-weight: 600 !important;
+  margin-top: 0.15rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.kiosk-container .raffle-history-date {
+  font-family: var(--font-body) !important;
+  font-size: clamp(1.08rem, 0.3vw + 1rem, 1.32rem);
+  font-weight: 700 !important;
+  letter-spacing: 0.01em !important;
+  text-transform: none !important;
+  color: var(--brand-red-core) !important;
+  line-height: 1.1;
+}
+
+.kiosk-container .kiosk-history-list .raffle-history-date {
+  color: rgb(var(--brand-red-rgb) / 0.78) !important;
+  font-size: clamp(0.78rem, 0.12vw + 0.74rem, 0.92rem);
+  font-weight: 600 !important;
+}
+
+.kiosk-container .kiosk-history-list .kiosk-history-status {
+  display: inline-flex;
+  margin-top: 0.32rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  border: 1px solid rgba(16, 185, 129, 0.16);
+  background: rgba(16, 185, 129, 0.08);
+  color: rgba(110, 231, 183, 0.84) !important;
+  padding: 0.18rem 0.62rem;
+  font-size: 0.62rem !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.1em !important;
+  text-transform: uppercase !important;
+  line-height: 1;
+}
+
+.kiosk-container.theme-light .raffle-greeting-subtitle {
+  color: #374151 !important;
+}
+
+.kiosk-container:not(.theme-light) .raffle-greeting-subtitle {
+  color: #d1d5db !important;
+}
+
+.kiosk-container.theme-light .raffle-history-row {
+  background: rgba(255, 255, 255, 0.78) !important;
+  border-color: rgba(148, 163, 184, 0.18) !important;
+}
+
+.kiosk-container.theme-light .kiosk-raffle-campaign-card--enabled {
+  border-color: rgb(var(--brand-red-rgb) / 0.18) !important;
+  box-shadow:
+    0 16px 30px rgba(15, 23, 42, 0.12),
+    0 0 0 1px rgb(var(--brand-red-rgb) / 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.94),
+    inset 0 -1px 0 rgba(148, 163, 184, 0.12) !important;
+}
+
+.kiosk-container.theme-light .kiosk-history-readonly-badge {
+  color: rgba(71, 85, 105, 0.78) !important;
+  background: rgba(226, 232, 240, 0.8) !important;
+  border-color: rgba(148, 163, 184, 0.22) !important;
+}
+
+.kiosk-container.theme-light .kiosk-history-list .kiosk-raffle-history-row--readonly {
+  background: rgba(248, 250, 252, 0.76) !important;
+  border-color: rgba(148, 163, 184, 0.18) !important;
+  box-shadow: none !important;
+  filter: none;
+}
+
+.kiosk-container.theme-light .kiosk-history-list--flat {
+  background: transparent;
+  scrollbar-color: rgb(var(--brand-red-rgb) / 0.28) rgba(148, 163, 184, 0.1);
+  box-shadow: none;
+}
+
+.kiosk-container.theme-light .kiosk-history-list--flat::-webkit-scrollbar-track {
+  background: rgba(148, 163, 184, 0.08);
+}
+
+.kiosk-container.theme-light .kiosk-history-list--flat::-webkit-scrollbar-thumb {
+  background: rgb(var(--brand-red-rgb) / 0.26);
+}
+
+.kiosk-container.theme-light .kiosk-history-item {
+  background: var(--light-surface-0, #fff) !important;
+  border-color: rgba(203, 213, 225, 0.45);
+  box-shadow: none !important;
+  filter: none !important;
+}
+
+.kiosk-container.theme-light .kiosk-history-item:hover {
+  box-shadow: none !important;
+}
+
+.kiosk-container.theme-light .kiosk-history-item__marker {
+  color: rgb(var(--brand-red-rgb) / 0.78);
+  background:
+    radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.7), transparent 40%),
+    rgb(var(--brand-red-rgb) / 0.06);
+  border-color: rgb(var(--brand-red-rgb) / 0.12);
+  box-shadow:
+    0 2px 4px rgba(15, 23, 42, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.kiosk-container.theme-light .kiosk-history-empty-state {
+  background: rgba(241, 245, 249, 0.68);
+}
+
+.kiosk-container.theme-light .raffle-history-campaign {
+  color: #111827 !important;
+}
+
+.kiosk-container.theme-light .kiosk-history-list .raffle-history-campaign {
+  color: rgba(15, 23, 42, 0.76) !important;
+}
+
+.kiosk-container.theme-light .kiosk-history-list .raffle-history-prize {
+  color: rgb(var(--brand-red-rgb) / 0.72) !important;
+}
+
+.kiosk-container.theme-light .kiosk-history-list .raffle-history-date {
+  color: rgb(var(--brand-red-rgb) / 0.7) !important;
+}
+
+.kiosk-container.theme-light .kiosk-history-list .kiosk-history-status {
+  color: rgba(4, 120, 87, 0.72) !important;
+  background: rgba(16, 185, 129, 0.08);
+  border-color: rgba(16, 185, 129, 0.16);
+}
+
+.kiosk-container.theme-light .raffle-available-card {
+  background:
+    radial-gradient(120% 95% at 50% 0%, rgba(255, 255, 255, 0.84) 0%, rgba(255, 255, 255, 0) 62%),
+    linear-gradient(180deg, rgba(243, 248, 253, 0.94) 0%, rgba(233, 240, 248, 0.9) 100%) !important;
+  border-color: rgba(148, 163, 184, 0.24) !important;
+  box-shadow:
+    0 14px 26px rgba(15, 23, 42, 0.1),
+    0 3px 8px rgba(148, 163, 184, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1px 0 rgba(148, 163, 184, 0.14) !important;
+}
+
+.kiosk-container.theme-light .raffle-available-card .raffle-available-title,
+.kiosk-container.theme-light .raffle-available-card .raffle-available-subtitle {
+  color: #0f172a !important;
+  text-shadow: none !important;
+}
+
+.kiosk-container:not(.theme-light) .raffle-available-card {
+  background:
+    radial-gradient(120% 95% at 50% 0%, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0) 56%),
+    linear-gradient(180deg, rgba(17, 22, 30, 0.95) 0%, rgba(7, 10, 15, 0.96) 100%) !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+  box-shadow:
+    0 16px 28px rgba(0, 0, 0, 0.38),
+    0 4px 10px rgba(0, 0, 0, 0.26),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.26) !important;
+}
+
+.kiosk-container:not(.theme-light) .raffle-available-card .raffle-available-title,
+.kiosk-container:not(.theme-light) .raffle-available-card .raffle-available-subtitle {
+  color: #f8fafc !important;
+  text-shadow: 0 3px 14px rgba(0, 0, 0, 0.45);
+}
+
+.kiosk-container .raffle-greeting {
+  text-shadow: none;
+}
+
+.kiosk-container.theme-light .raffle-greeting {
+  color: #111827 !important;
+}
+
+.kiosk-container:not(.theme-light) .raffle-greeting {
+  color: #f8fafc !important;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}

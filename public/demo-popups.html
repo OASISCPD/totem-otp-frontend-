@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Flujo de mensajes — Tótem Bingo Oasis</title>
+    <style>
+      :root {
+        --bg: #eceff4;
+        --surface: #fff;
+        --ink: #1e293b;
+        --muted: #64748b;
+        --line: #cbd5e1;
+        --accent: #b91c1c;
+        --accent-soft: #fef2f2;
+        --totem-bg: #0f172a;
+        --totem-ink: #f8fafc;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.45;
+      }
+      header {
+        background: var(--surface);
+        border-bottom: 1px solid var(--line);
+        padding: 1rem 1.25rem;
+      }
+      header h1 { margin: 0; font-size: 1.2rem; }
+      header p { margin: 0.35rem 0 0; font-size: 0.85rem; color: var(--muted); }
+      .wrap { max-width: 1120px; margin: 0 auto; padding: 1rem 1.25rem 2rem; }
+      .flows {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem;
+        margin-bottom: 1rem;
+      }
+      .flows button {
+        border: 1px solid var(--line);
+        background: var(--surface);
+        color: var(--ink);
+        border-radius: 999px;
+        padding: 0.45rem 0.9rem;
+        font-size: 0.8rem;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .flows button.active {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #fff;
+      }
+      .groups {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.35rem;
+        margin-bottom: 0.75rem;
+      }
+      .groups button {
+        border: 1px dashed var(--line);
+        background: transparent;
+        border-radius: 0.5rem;
+        padding: 0.35rem 0.65rem;
+        font-size: 0.75rem;
+        cursor: pointer;
+        color: var(--muted);
+      }
+      .groups button.active {
+        border-style: solid;
+        border-color: var(--accent);
+        color: var(--accent);
+        background: var(--accent-soft);
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 280px 1fr;
+        gap: 1rem;
+        align-items: start;
+      }
+      @media (max-width: 820px) {
+        .grid { grid-template-columns: 1fr; }
+      }
+      .cases {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 0.75rem;
+        max-height: 70vh;
+        overflow-y: auto;
+      }
+      .cases button {
+        display: block;
+        width: 100%;
+        text-align: left;
+        border: none;
+        border-bottom: 1px solid #e2e8f0;
+        background: transparent;
+        padding: 0.65rem 0.75rem;
+        cursor: pointer;
+        font-size: 0.82rem;
+      }
+      .cases button:hover { background: #f8fafc; }
+      .cases button.active { background: var(--accent-soft); }
+      .cases .sub { display: block; color: var(--muted); font-size: 0.7rem; margin-top: 0.15rem; }
+      .panel {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 0.75rem;
+        padding: 1rem 1.1rem;
+      }
+      .panel h2 { margin: 0 0 0.75rem; font-size: 1.05rem; }
+      .steps {
+        display: grid;
+        gap: 0.5rem;
+        font-size: 0.85rem;
+        margin-bottom: 1rem;
+      }
+      .steps div {
+        padding: 0.55rem 0.65rem;
+        border-radius: 0.5rem;
+        background: #f8fafc;
+        border-left: 3px solid var(--accent);
+      }
+      .steps strong { display: block; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 0.2rem; }
+      .preview-label {
+        font-size: 0.7rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--muted);
+        margin-bottom: 0.5rem;
+      }
+      .preview-stage {
+        border-radius: 0.75rem;
+        padding: 1.25rem;
+        min-height: 12rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .preview-stage--totem { background: var(--totem-bg); }
+      .preview-stage--light { background: #e2e8f0; }
+
+      /* Lista campañas — CampaignBlockedNotice */
+      .card-blocked {
+        width: min(100%, 22rem);
+        border-radius: 1rem;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        background: rgba(255, 255, 255, 0.1);
+        padding: 0.75rem 1rem;
+        text-align: center;
+        color: rgba(255, 255, 255, 0.88);
+      }
+      .card-blocked .lead { font-size: 0.95rem; font-weight: 600; line-height: 1.35; margin: 0; }
+      .card-blocked .support { font-size: 0.8rem; font-weight: 600; line-height: 1.35; margin: 0.5rem 0 0; color: rgba(255, 255, 255, 0.72); }
+
+      /* Confirmación — ConfirmationUnavailableDetail */
+      .confirm-blocked { text-align: center; color: var(--totem-ink); max-width: 28rem; }
+      .confirm-blocked .icon {
+        width: 3.5rem; height: 3.5rem; margin: 0 auto 0.75rem;
+        border-radius: 50%; background: var(--accent);
+        color: #fff; font-weight: 900; font-size: 1.75rem; line-height: 3.5rem;
+      }
+      .confirm-blocked .lead { font-size: 1.15rem; font-weight: 700; margin: 0 0 0.35rem; }
+      .confirm-blocked .support { font-size: 1rem; font-weight: 600; margin: 0.35rem 0 0; color: rgba(248, 250, 252, 0.78); }
+
+      /* ErrorModal */
+      .error-modal {
+        background: #111827;
+        color: #f9fafb;
+        border-radius: 1rem;
+        padding: 1.5rem 1.25rem 1.25rem;
+        max-width: 22rem;
+        width: 100%;
+        text-align: center;
+      }
+      .error-modal .icon {
+        width: 3.25rem; height: 3.25rem; margin: 0 auto 0.85rem;
+        border-radius: 50%; border: 3px solid var(--accent); color: var(--accent);
+        font-weight: 800; font-size: 1.5rem; line-height: 2.9rem;
+      }
+      .error-modal p { margin: 0 0 1rem; font-size: 1rem; font-weight: 600; line-height: 1.4; }
+      .error-modal .cta {
+        display: block; width: 100%; margin-bottom: 0.5rem;
+        border: none; border-radius: 0.65rem; padding: 0.7rem;
+        background: var(--accent); color: #fff; font-weight: 700;
+      }
+      .error-modal .sec {
+        display: block; width: 100%; border: none; background: transparent;
+        color: #94a3b8; font-weight: 600; padding: 0.4rem;
+      }
+
+      .toast {
+        position: relative;
+        background: #1e293b;
+        color: #fff;
+        padding: 0.85rem 1rem;
+        border-radius: 0.65rem;
+        max-width: 24rem;
+        font-weight: 600;
+        font-size: 0.95rem;
+      }
+      .footnote { margin-top: 0.75rem; font-size: 0.75rem; color: var(--muted); }
+      input[type="search"] {
+        width: 100%;
+        margin-bottom: 0.65rem;
+        padding: 0.5rem 0.65rem;
+        border: 1px solid var(--line);
+        border-radius: 0.5rem;
+        font-size: 0.85rem;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Flujo de mensajes del tótem</h1>
+      <p>
+        Elegí el paso del recorrido → el caso → ves qué dispara el back y el texto que ve el cliente.
+        Fuente campañas: <code>campaignValidateV2.service.ts</code> · <code>razones_bloqueo[]</code>
+      </p>
+    </header>
+
+    <div class="wrap">
+      <div class="flows" id="flows"></div>
+      <div class="groups" id="groups"></div>
+
+      <div class="grid">
+        <div>
+          <input type="search" id="search" placeholder="Buscar caso, mensaje, validación…" />
+          <div class="cases" id="cases"></div>
+        </div>
+
+        <div class="panel" id="detail">
+          <p style="color:var(--muted);margin:0">Elegí un caso de la lista.</p>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      /**
+       * Cada caso = un camino del flujo real.
+       * lines[] = texto que llega al UI (razones_bloqueo o copy fijo del front).
+       */
+      const FLOW_META = [
+        { id: "campaign", label: "Campañas disponibles" },
+        { id: "confirm", label: "Confirmación / QR premio" },
+        { id: "scan", label: "Escaneo / Home" },
+        { id: "convert", label: "Conversión" },
+        { id: "gen2", label: "Ticketera Gen2" },
+        { id: "misc", label: "Sesión y otros" },
+      ];
+
+      const CASES = [
+        // ——— campaign-validate · razones_bloqueo (lista campañas) ———
+        {
+          flow: "campaign",
+          group: "Frecuencia",
+          id: "cv-freq-semanal",
+          title: "Tope semanal de canjes",
+          entras: "Cliente ya canjeó en la semana (frecuencia SEMANAL, cantidad_por_periodo=1).",
+          dispara: "checkFrecuenciaCampana → bloquear(mensaje_frecuencia). Si además hay stock pero ningún premio habilitado por tipo, stockFinal agrega segunda razón.",
+          pantalla: "Mis promociones · tarjeta bloqueada (participó antes)",
+          ui: "campaign-card",
+          backend: "POST /api/v2/campaign-validate",
+          lines: [
+            "Ya alcanzaste el limite de 1 canje(s) para esta semana en esta promoción",
+            "Hay premios con stock, pero ya alcanzaste el limite de canjes para ese tipo de premio en este periodo",
+          ],
+        },
+        {
+          flow: "campaign",
+          group: "Frecuencia",
+          id: "cv-freq-diario",
+          title: "Tope diario",
+          entras: "frecuencia_canje = DIARIO y el DNI ya alcanzó cantidad_por_periodo hoy.",
+          dispara: "frecuencia() → razones_bloqueo",
+          pantalla: "Mis promociones · tarjeta bloqueada",
+          ui: "campaign-card",
+          backend: "campaign-validate",
+          lines: ["Ya alcanzaste el limite de 1 canje(s) para hoy en esta promoción"],
+        },
+        {
+          flow: "campaign",
+          group: "Frecuencia",
+          id: "cv-freq-mensual",
+          title: "Tope mensual",
+          entras: "frecuencia_canje = MENSUAL, límite del mes consumido.",
+          dispara: "frecuencia()",
+          pantalla: "Mis promociones · tarjeta bloqueada",
+          ui: "campaign-card",
+          backend: "campaign-validate",
+          lines: ["Ya alcanzaste el limite de 1 canje(s) para este mes en esta promoción"],
+        },
+        {
+          flow: "campaign",
+          group: "Frecuencia",
+          id: "cv-freq-una-vez",
+          title: "Una vez por campaña",
+          entras: "frecuencia_canje = UNA_VEZ y ya hay conversión activa en la campaña.",
+          dispara: "frecuencia() con label «esta promoción»",
+          pantalla: "Mis promociones · tarjeta bloqueada",
+          ui: "campaign-card",
+          backend: "campaign-validate",
+          lines: ["Ya alcanzaste el limite de 1 canje(s) para esta promoción en esta promoción"],
+        },
+        {
+          flow: "campaign",
+          group: "Segmentación",
+          id: "cv-seg-campana",
+          title: "Segmentación a nivel campaña",
+          entras: "tipo_cliente = SEGMENTACION y ningún premio tiene accesible_dni = true (legacy/listas).",
+          dispara: "checkTipoCliente → bloquear",
+          pantalla: "Mis promociones · tarjeta bloqueada",
+          ui: "campaign-card",
+          backend: "campaign-validate · legacySegmentacion / premios",
+          lines: ["No cumples con la segmentacion requerida para ningun premio de esta promoción"],
+        },
+        {
+          flow: "campaign",
+          group: "Segmentación",
+          id: "cv-seg-premio",
+          title: "DNI fuera del premio segmentado",
+          entras: "Hay filas en premios_segmentacion y el DNI no está incluido para ese premio.",
+          dispara: "segmentacionPremio → accesible_dni=false → stockFinal (sin premios para DNI)",
+          pantalla: "Mis promociones · tarjeta bloqueada",
+          ui: "campaign-card",
+          backend: "campaign-validate",
+          lines: [
+            "Hay premios con stock, pero ninguno habilitado para este DNI por segmentacion",
+          ],
+          nota: "A nivel premio el mensaje interno es: «No estas incluido en la segmentacion habilitada para este premio» (también en confirmación / prize v2).",
+        },
+        {
+          flow: "campaign",
+          group: "Segmentación",
+          id: "cv-seg-legacy-fail",
+          title: "Lista legacy — no participó en campañas previas",
+          entras: "Premio sin segmento propio; campaña SEGMENTACION con segmentacion_ids JSON.",
+          dispara: "resolverSegmentacionCampana → accesible_dni=false",
+          pantalla: "Confirmación o listado premios",
+          ui: "confirmation",
+          backend: "mensaje_segmentacion / mensaje_bloqueo premio",
+          lines: ["No cumples con la segmentacion requerida para esta promoción"],
+        },
+        {
+          flow: "campaign",
+          group: "Tipo de cliente",
+          id: "cv-tipo-nuevos",
+          title: "Solo clientes nuevos",
+          entras: "tipo_cliente = NUEVOS y el DNI tiene conversiones en otras campañas.",
+          dispara: "checkTipoCliente",
+          pantalla: "Mis promociones · tarjeta bloqueada",
+          ui: "campaign-card",
+          backend: "campaign-validate",
+          lines: ["La promoción es solo para clientes nuevos y ya tenes participaciones previas"],
+        },
+        {
+          flow: "campaign",
+          group: "Tipo de cliente",
+          id: "cv-tipo-activo",
+          title: "Solo clientes activos",
+          entras: "tipo_cliente = CLIENTE_ACTIVO y el cliente no está estado A.",
+          dispara: "checkTipoCliente",
+          pantalla: "Mis promociones · tarjeta bloqueada",
+          ui: "campaign-card",
+          backend: "campaign-validate",
+          lines: ["La promoción es solo para clientes activos en la base de datos"],
+        },
+        {
+          flow: "campaign",
+          group: "Horario",
+          id: "cv-horario-dia",
+          title: "Día no habilitado",
+          entras: "tipo_disponibilidad = DIAS_SEMANA o RANGO_HORARIO_Y_DIAS y hoy no está en dias_semana.",
+          dispara: "checkHorario → bloquear",
+          pantalla: "Mis promociones · tarjeta bloqueada",
+          ui: "campaign-card",
+          backend: "campaign-validate",
+          lines: ["Esta promoción no esta disponible el dia de hoy (LUN)"],
+        },
+        {
+          flow: "campaign",
+          group: "Horario",
+          id: "cv-horario-rango",
+          title: "Fuera de franja horaria",
+          entras: "RANGO_HORARIO(_Y_DIAS) y hora actual fuera de hora_desde–hora_hasta.",
+          dispara: "checkHorario",
+          pantalla: "Mis promociones · tarjeta bloqueada",
+          ui: "campaign-card",
+          backend: "campaign-validate",
+          lines: ["Esta promoción solo esta disponible entre 18:00:00 y 23:59:00"],
+        },
+        {
+          flow: "campaign",
+          group: "Compatibilidad",
+          id: "cv-cruce-ninguna",
+          title: "No puede haber participado en otras",
+          entras: "cruce_promociones = NO_PARTICIPO_OTRA y hay conversiones en otra campaña.",
+          dispara: "checkCruce",
+          pantalla: "Mis promociones · tarjeta bloqueada",
+          ui: "campaign-card",
+          backend: "campaign-validate",
+          lines: ["Esta promocion no permite haber participado en otras promociones"],
+        },
+        {
+          flow: "campaign",
+          group: "Compatibilidad",
+          id: "cv-cruce-ventana",
+          title: "Ventana de exclusión (cualquier promo)",
+          entras: "COMPATIBLE_TODAS + ventana_exclusion_dias N.",
+          dispara: "checkCruce",
+          pantalla: "Mis promociones · tarjeta bloqueada",
+          ui: "campaign-card",
+          backend: "campaign-validate",
+          lines: ["No podes participar: ya participaste en otra promocion en los ultimos 7 dia(s)"],
+        },
+        {
+          flow: "campaign",
+          group: "Compatibilidad",
+          id: "cv-cruce-incompatible",
+          title: "Campaña no compatible",
+          entras: "cruce distinto de COMPATIBLE_TODAS / NO_PARTICIPO_OTRA con ventana.",
+          dispara: "checkCruce",
+          pantalla: "Mis promociones · tarjeta bloqueada",
+          ui: "campaign-card",
+          backend: "campaign-validate",
+          lines: [
+            "No podes participar: ya participaste en una promocion no compatible en los ultimos 7 dia(s)",
+          ],
+        },
+        {
+          flow: "campaign",
+          group: "Compatibilidad",
+          id: "cv-cruce-registrado",
+          title: "DNI en campaña no compatible",
+          entras: "Sin ventana de días pero ya participó en campaña fuera del set compatible.",
+          dispara: "checkCruce",
+          pantalla: "Mis promociones · tarjeta bloqueada",
+          ui: "campaign-card",
+          backend: "campaign-validate",
+          lines: ["Dni ya registrado en esta promocion y las no compatibles"],
+        },
+        {
+          flow: "campaign",
+          group: "Stock",
+          id: "cv-stock-vacio",
+          title: "Sin stock en premios",
+          entras: "Premios activos pero cantidad consumida (con_stock=0).",
+          dispara: "stockFinal",
+          pantalla: "Mis promociones · tarjeta bloqueada",
+          ui: "campaign-card",
+          backend: "campaign-validate",
+          lines: ["No hay premios disponibles con stock"],
+        },
+        {
+          flow: "campaign",
+          group: "Stock",
+          id: "cv-sin-premios",
+          title: "Campaña sin premios",
+          entras: "id_campana sin filas en premios.",
+          dispara: "stockFinal",
+          pantalla: "Mis promociones · tarjeta bloqueada",
+          ui: "campaign-card",
+          backend: "campaign-validate",
+          lines: ["La promoción no tiene premios configurados"],
+        },
+
+        // ——— Confirmación / prize v2 (mismo texto, distinta pantalla) ———
+        {
+          flow: "confirm",
+          group: "campaign-validate",
+          id: "cf-campaign-blocked",
+          title: "QR local · campaña bloqueada",
+          entras: "Escaneás QR de premio LOCAL con DNI; evaluarCampanaParaQrLocal → disponible=false.",
+          dispara: "prizeV2 → CAMPAIGN_BLOCKED, razones_bloqueo del validate",
+          pantalla: "Confirmación · panel (no modal)",
+          ui: "confirmation",
+          backend: "GET/resolve premio + campaign-validate",
+          lines: [
+            "Ya alcanzaste el limite de 1 canje(s) para esta semana en esta promoción",
+            "Hay premios con stock, pero ya alcanzaste el limite de canjes para ese tipo de premio en este periodo",
+          ],
+        },
+        {
+          flow: "confirm",
+          group: "Premio",
+          id: "cf-no-prizes",
+          title: "Ningún premio habilitado",
+          entras: "Campaña disponible pero todos los premios con mensaje_bloqueo.",
+          dispara: "listPrizesByCampaignWithValidation → NO_PRIZES_FOR_DNI",
+          pantalla: "Confirmación · ConfirmationUnavailableDetail",
+          ui: "confirmation",
+          backend: "prizeV2.service mensajeBloqueoPremio",
+          lines: ["No estas incluido en la segmentacion habilitada para este premio"],
+        },
+        {
+          flow: "confirm",
+          group: "Premio",
+          id: "cf-freq-premio",
+          title: "Límite en premio compuesto",
+          entras: "premio_compuesto; un tipo ticket y otro no; uno agotó frecuencia.",
+          dispara: "mensaje_frecuencia en validación del premio",
+          pantalla: "Confirmación",
+          ui: "confirmation",
+          backend: "prizeV2",
+          lines: ["Ya alcanzaste el limite de 1 canje(s) para esta semana en esta promoción"],
+        },
+        {
+          flow: "confirm",
+          group: "Códigos API",
+          id: "cf-out-of-date",
+          title: "Fuera de vigencia",
+          entras: "Campaña o premio fuera de fechas.",
+          dispara: "PrizeFetchError CAMPAIGN_OUT_OF_DATE / prizeErrorMessage",
+          pantalla: "Confirmación o ErrorModal",
+          ui: "confirmation",
+          backend: "prize API",
+          lines: ["La promoción «Promo verano» ya no está vigente."],
+        },
+        {
+          flow: "confirm",
+          group: "Códigos API",
+          id: "cf-no-stock",
+          title: "Sin stock (API)",
+          entras: "PRIZE_NO_STOCK.",
+          dispara: "prizeErrorMessage",
+          pantalla: "Confirmación",
+          ui: "modal",
+          backend: "prize API",
+          lines: [
+            "La promoción «Sorteo fin de semana» no tiene premios disponibles en este momento.",
+          ],
+        },
+        {
+          flow: "confirm",
+          group: "Códigos API",
+          id: "cf-qr-not-found",
+          title: "QR no encontrado",
+          entras: "Código de campaña / premio inexistente.",
+          dispara: "QR_NOT_FOUND",
+          pantalla: "ErrorModal",
+          ui: "modal",
+          backend: "prizeV2 resolveQrLocalPrize",
+          lines: ["Esta promoción no está disponible."],
+        },
+
+        // ——— Escaneo ———
+        {
+          flow: "scan",
+          group: "Escaneo",
+          id: "sc-invalid",
+          title: "Código no reconocido",
+          entras: "Lector envía payload que no es DNI ni QR válido.",
+          dispara: "INVALID_SCAN_USER_MESSAGE",
+          pantalla: "Cualquier pantalla · ErrorModal",
+          ui: "modal",
+          backend: "frontend",
+          lines: [
+            "No pudimos leer el código escaneado. Volvé a escanear el QR o el DNI de la promoción.",
+          ],
+        },
+        {
+          flow: "scan",
+          group: "Escaneo",
+          id: "sc-no-dni",
+          title: "Sin escaneo en Home",
+          entras: "Acción que requiere DNI sin sesión de escaneo.",
+          dispara: "useKioskController",
+          pantalla: "Home → ErrorModal",
+          ui: "modal",
+          backend: "frontend",
+          lines: ["Para continuar, escaneá tu DNI."],
+        },
+        {
+          flow: "scan",
+          group: "Escaneo",
+          id: "sc-toast",
+          title: "Recordatorio escaneo",
+          entras: "Home sin DNI (toast pasivo).",
+          dispara: "ScanRequiredToast",
+          pantalla: "Home",
+          ui: "toast",
+          backend: "frontend",
+          lines: ["Escaneá tu DNI o un QR de promoción para continuar."],
+        },
+        {
+          flow: "scan",
+          group: "Edad / VIP",
+          id: "sc-underage",
+          title: "Menor de edad",
+          entras: "Fecha de nacimiento indica menor de 18 años.",
+          dispara: "blockIfUnderage",
+          pantalla: "ErrorModal",
+          ui: "modal",
+          backend: "frontend",
+          lines: ["Debes ser mayor de 18 años para participar."],
+        },
+        {
+          flow: "scan",
+          group: "Edad / VIP",
+          id: "sc-vip-no-dni",
+          title: "Club VIP sin DNI",
+          entras: "Club VIP desde Home sin escaneo.",
+          dispara: "handleOpenVipClub",
+          pantalla: "ErrorModal",
+          ui: "modal",
+          backend: "frontend",
+          lines: ["Primero debes escanear un DNI válido para ingresar al Club VIP."],
+        },
+
+        // ——— Conversión ———
+        {
+          flow: "convert",
+          group: "API",
+          id: "cv-409",
+          title: "Ya participó hoy (rifa)",
+          entras: "POST conversión v1 devuelve 409.",
+          dispara: "backend mensaje",
+          pantalla: "ErrorModal",
+          ui: "modal",
+          backend: "POST /api/v1/conversion",
+          lines: ["Usted ya participó en esta promoción hoy."],
+        },
+        {
+          flow: "convert",
+          group: "API",
+          id: "cv-qr-web-done",
+          title: "QR web ya canjeado",
+          entras: "cuenta_conversiones ≥ 1.",
+          dispara: "campaignQrWebApi",
+          pantalla: "ErrorModal",
+          ui: "modal",
+          backend: "frontend",
+          lines: ["Este premio ya ha sido canjeado"],
+        },
+        {
+          flow: "convert",
+          group: "API",
+          id: "cv-generic",
+          title: "Conversión fallida",
+          entras: "payload.error del backend.",
+          dispara: "conversión",
+          pantalla: "ErrorModal",
+          ui: "modal",
+          backend: "v1/v2 conversion",
+          lines: ["No se pudo completar la conversión."],
+        },
+
+        // ——— Gen2 ———
+        {
+          flow: "gen2",
+          group: "Conexión",
+          id: "g2-connect",
+          title: "Sin conexión impresora",
+          entras: "es_ticket=1, connectGen2Printer falla.",
+          dispara: "gen2Printer",
+          pantalla: "ErrorModal (overlay procesando)",
+          ui: "modal",
+          backend: "frontend + Web Serial",
+          lines: [
+            "No pudimos conectar con la impresora de tickets. Verificá que esté encendida y conectada al tótem, o pedí ayuda al personal del salón.",
+          ],
+        },
+        {
+          flow: "gen2",
+          group: "Estados",
+          id: "g2-inactiva",
+          title: "Impresora inactiva",
+          entras: "Código impresora_inactiva tras reintentos.",
+          dispara: "gen2TicketFlowMessages",
+          pantalla: "ErrorModal / aviso éxito",
+          ui: "modal",
+          backend: "Gen2",
+          lines: [
+            "La impresora no respondió. Verificá que esté encendida y conectada.",
+          ],
+        },
+        {
+          flow: "gen2",
+          group: "Estados",
+          id: "g2-sin-papel",
+          title: "Sin papel",
+          entras: "status sin_papel.",
+          dispara: "userMessageForGen2PrinterCode",
+          pantalla: "ErrorModal",
+          ui: "modal",
+          backend: "Gen2",
+          lines: [
+            "La impresora no tiene papel. Cargá papel e intentá de nuevo desde el personal del salón.",
+          ],
+        },
+        {
+          flow: "gen2",
+          group: "Estados",
+          id: "g2-ticket-bandeja",
+          title: "Ticket en bandeja",
+          entras: "ticket_en_bandeja.",
+          dispara: "gen2TicketFlowMessages",
+          pantalla: "ErrorModal",
+          ui: "modal",
+          backend: "Gen2",
+          lines: ["Hay un ticket en la bandeja. Retiralo y volvé a confirmar tu premio."],
+        },
+
+        // ——— Misc ———
+        {
+          flow: "misc",
+          group: "Sesión",
+          id: "ms-timeout",
+          title: "Sesión por finalizar",
+          entras: "Timer de inactividad en aviso.",
+          dispara: "SessionTimeoutModal",
+          pantalla: "Modal global",
+          ui: "modal",
+          backend: "frontend",
+          lines: ["La sesión está por finalizar · Tocá Continuar para seguir"],
+        },
+      ];
+
+      let activeFlow = "campaign";
+      let activeGroup = "all";
+      let activeCaseId = CASES.find((c) => c.flow === "campaign")?.id ?? CASES[0].id;
+
+      function groupsForFlow(flowId) {
+        const set = new Set();
+        CASES.filter((c) => c.flow === flowId).forEach((c) => set.add(c.group));
+        return ["all", ...[...set].sort()];
+      }
+
+      function filteredCases() {
+        const q = document.getElementById("search").value.trim().toLowerCase();
+        return CASES.filter((c) => {
+          if (c.flow !== activeFlow) return false;
+          if (activeGroup !== "all" && c.group !== activeGroup) return false;
+          if (!q) return true;
+          const blob =
+            c.id +
+            c.title +
+            c.entras +
+            c.dispara +
+            c.pantalla +
+            c.backend +
+            (c.nota || "") +
+            c.lines.join(" ");
+          return blob.toLowerCase().includes(q);
+        });
+      }
+
+      function escapeHtml(s) {
+        return String(s)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;");
+      }
+
+      function renderPreview(c) {
+        const lead = c.lines[0] || "";
+        const support = c.lines.slice(1);
+        if (c.ui === "campaign-card") {
+          const supports = support
+            .map((line) => '<p class="support">' + escapeHtml(line) + "</p>")
+            .join("");
+          return (
+            '<div class="preview-stage preview-stage--totem">' +
+            '<div class="card-blocked">' +
+            '<p class="lead">' +
+            escapeHtml(lead) +
+            "</p>" +
+            supports +
+            "</div></div>"
+          );
+        }
+        if (c.ui === "confirmation") {
+          const supports = support
+            .map((line) => '<p class="support">' + escapeHtml(line) + "</p>")
+            .join("");
+          return (
+            '<div class="preview-stage preview-stage--totem">' +
+            '<div class="confirm-blocked">' +
+            '<div class="icon" aria-hidden="true">!</div>' +
+            '<p class="lead">' +
+            escapeHtml(lead) +
+            "</p>" +
+            supports +
+            "</div></div>"
+          );
+        }
+        if (c.ui === "toast") {
+          return (
+            '<div class="preview-stage preview-stage--totem">' +
+            '<div class="toast">' +
+            escapeHtml(lead) +
+            "</div></div>"
+          );
+        }
+        return (
+          '<div class="preview-stage preview-stage--totem">' +
+          '<div class="error-modal">' +
+          '<div class="icon" aria-hidden="true">i</div>' +
+          "<p>" +
+          escapeHtml(lead) +
+          "</p>" +
+          (support.length
+            ? '<p style="font-size:0.85rem;color:#cbd5e1;margin:-0.5rem 0 1rem">' +
+              escapeHtml(support.join(" · ")) +
+              "</p>"
+            : "") +
+          '<button type="button" class="cta">Intentar nuevamente</button>' +
+          '<button type="button" class="sec">Volver al menú principal</button>' +
+          "</div></div>"
+        );
+      }
+
+      function renderFlows() {
+        const el = document.getElementById("flows");
+        el.innerHTML = "";
+        FLOW_META.forEach((f) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.textContent = f.label;
+          btn.className = activeFlow === f.id ? "active" : "";
+          btn.onclick = () => {
+            activeFlow = f.id;
+            activeGroup = "all";
+            const list = filteredCases();
+            activeCaseId = list[0]?.id ?? activeCaseId;
+            renderAll();
+          };
+          el.appendChild(btn);
+        });
+      }
+
+      function renderGroups() {
+        const el = document.getElementById("groups");
+        el.innerHTML = "";
+        groupsForFlow(activeFlow).forEach((g) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.textContent = g === "all" ? "Todos" : g;
+          btn.className = activeGroup === g ? "active" : "";
+          btn.onclick = () => {
+            activeGroup = g;
+            const list = filteredCases();
+            if (!list.find((x) => x.id === activeCaseId) && list[0]) activeCaseId = list[0].id;
+            renderCases();
+            renderDetail();
+          };
+          el.appendChild(btn);
+        });
+      }
+
+      function renderCases() {
+        const list = filteredCases();
+        const el = document.getElementById("cases");
+        el.innerHTML = "";
+        if (!list.length) {
+          el.innerHTML = '<p style="padding:0.75rem;color:var(--muted);margin:0">Sin casos.</p>';
+          return;
+        }
+        list.forEach((c) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = activeCaseId === c.id ? "active" : "";
+          btn.innerHTML =
+            "<strong>" +
+            escapeHtml(c.title) +
+            '</strong><span class="sub">' +
+            escapeHtml(c.group) +
+            " · " +
+            escapeHtml(c.id) +
+            "</span>";
+          btn.onclick = () => {
+            activeCaseId = c.id;
+            renderCases();
+            renderDetail();
+          };
+          el.appendChild(btn);
+        });
+        if (!list.find((x) => x.id === activeCaseId) && list[0]) {
+          activeCaseId = list[0].id;
+          renderDetail();
+        }
+      }
+
+      function renderDetail() {
+        const c = CASES.find((x) => x.id === activeCaseId);
+        const detail = document.getElementById("detail");
+        if (!c) {
+          detail.innerHTML = '<p style="margin:0;color:var(--muted)">Elegí un caso.</p>';
+          return;
+        }
+        const nota = c.nota
+          ? '<p class="footnote">' + escapeHtml(c.nota) + "</p>"
+          : "";
+        detail.innerHTML =
+          "<h2>" +
+          escapeHtml(c.title) +
+          "</h2>" +
+          '<div class="steps">' +
+          "<div><strong>Entrás en este caso</strong>" +
+          escapeHtml(c.entras) +
+          "</div>" +
+          "<div><strong>Qué dispara el mensaje</strong>" +
+          escapeHtml(c.dispara) +
+          "</div>" +
+          "<div><strong>Dónde lo ve el cliente</strong>" +
+          escapeHtml(c.pantalla) +
+          "</div>" +
+          "<div><strong>Origen</strong>" +
+          escapeHtml(c.backend) +
+          "</div>" +
+          "</div>" +
+          '<p class="preview-label">Vista aproximada en el tótem</p>' +
+          renderPreview(c) +
+          nota;
+      }
+
+      function renderAll() {
+        renderFlows();
+        renderGroups();
+        renderCases();
+        renderDetail();
+      }
+
+      document.getElementById("search").addEventListener("input", () => {
+        renderCases();
+        renderDetail();
+      });
+
+      renderAll();
+    </script>
+  </body>
+</html>

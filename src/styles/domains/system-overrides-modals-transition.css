@@ -1,0 +1,809 @@
+/* Consolidated: modals + transition */
+
+/* Final override: unified modal/message lighting */
+.kiosk-container .terms-modal-panel,
+.kiosk-container .manual-dni-modal-panel,
+.kiosk-container .help-modal-panel,
+.kiosk-container .error-modal-panel,
+.kiosk-container .status-loader__panel {
+  box-shadow:
+    0 18px 28px rgba(2, 6, 12, 0.16),
+    0 4px 8px rgba(2, 6, 12, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.16) !important;
+}
+
+.kiosk-container .terms-modal-panel::before,
+.kiosk-container .manual-dni-modal-panel::before,
+.kiosk-container .help-modal-panel::before,
+.kiosk-container .error-modal-panel::before {
+  background: radial-gradient(
+    circle at 50% 0%,
+    rgba(255, 255, 255, 0.08),
+    rgba(255, 255, 255, 0.02) 34%,
+    rgba(255, 255, 255, 0) 62%
+  ) !important;
+  opacity: 1 !important;
+}
+
+.kiosk-container .terms-modal-panel::after,
+.kiosk-container .manual-dni-modal-panel::after,
+.kiosk-container .help-modal-panel::after,
+.kiosk-container .error-modal-panel::after {
+  box-shadow: inset 0 -18px 26px rgba(0, 0, 0, 0.16) !important;
+  opacity: 0.9 !important;
+}
+
+.kiosk-container .terms-modal-overlay,
+.kiosk-container .manual-dni-modal-overlay,
+.kiosk-container .help-modal-overlay,
+.kiosk-container .error-modal-overlay,
+.kiosk-container .session-timeout-modal-overlay,
+.kiosk-container .processing-overlay {
+  backdrop-filter: blur(14px);
+}
+
+.kiosk-container .terms-modal-icon-shell,
+.kiosk-container .manual-dni-icon-shell,
+.kiosk-container .help-modal-icon-shell,
+.kiosk-container .error-modal-icon-shell,
+.kiosk-container .error-modal-badge,
+.kiosk-container .help-modal-terminal-chip {
+  box-shadow:
+    0 12px 18px rgba(2, 6, 12, 0.12),
+    0 3px 6px rgba(2, 6, 12, 0.07),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.14) !important;
+}
+
+.kiosk-container .status-loader__panel {
+  background: transparent !important;
+  border: 0 !important;
+}
+
+.kiosk-container.theme-light .terms-modal-panel,
+.kiosk-container.theme-light .manual-dni-modal-panel,
+.kiosk-container.theme-light .help-modal-panel,
+.kiosk-container.theme-light .error-modal-panel,
+.kiosk-container.theme-light .status-loader__panel {
+  box-shadow:
+    0 16px 24px rgba(148, 163, 184, 0.12),
+    0 3px 6px rgba(148, 163, 184, 0.07),
+    inset 0 1px 0 rgba(255, 255, 255, 0.94),
+    inset 0 -2px 0 rgba(148, 163, 184, 0.1) !important;
+}
+
+.kiosk-container.theme-light .terms-modal-panel::before,
+.kiosk-container.theme-light .manual-dni-modal-panel::before,
+.kiosk-container.theme-light .help-modal-panel::before,
+.kiosk-container.theme-light .error-modal-panel::before {
+  background: radial-gradient(
+    circle at 50% 0%,
+    rgba(255, 255, 255, 0.92),
+    rgba(255, 255, 255, 0.24) 36%,
+    rgba(255, 255, 255, 0) 64%
+  ) !important;
+}
+
+.kiosk-container.theme-light .terms-modal-panel::after,
+.kiosk-container.theme-light .manual-dni-modal-panel::after,
+.kiosk-container.theme-light .help-modal-panel::after,
+.kiosk-container.theme-light .error-modal-panel::after {
+  box-shadow: inset 0 -18px 24px rgba(148, 163, 184, 0.1) !important;
+}
+
+.kiosk-container.theme-light .terms-modal-icon-shell,
+.kiosk-container.theme-light .manual-dni-icon-shell,
+.kiosk-container.theme-light .help-modal-icon-shell,
+.kiosk-container.theme-light .error-modal-icon-shell,
+.kiosk-container.theme-light .error-modal-badge,
+.kiosk-container.theme-light .help-modal-terminal-chip {
+  box-shadow:
+    0 10px 16px rgba(148, 163, 184, 0.11),
+    0 3px 6px rgba(148, 163, 184, 0.07),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    inset 0 -2px 0 rgba(148, 163, 184, 0.08) !important;
+}
+
+/* Final override: terms modal specific lighting cleanup */
+.kiosk-container .terms-modal-footer {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.02),
+      rgba(255, 255, 255, 0.008) 16%,
+      rgba(2, 6, 12, 0.075) 100%
+    ) !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.035) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.025),
+    0 -1px 0 rgba(255, 255, 255, 0.015) !important;
+}
+
+.kiosk-container .terms-modal-scroll {
+  background: transparent !important;
+}
+
+.kiosk-container .terms-modal-content {
+  color: rgba(226, 232, 240, 0.8) !important;
+}
+
+.kiosk-container .terms-modal-note {
+  color: rgba(148, 163, 184, 0.72) !important;
+}
+
+.kiosk-container.theme-light .terms-modal-footer {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.42),
+      rgba(255, 255, 255, 0.16) 18%,
+      rgba(226, 232, 240, 0.28) 100%
+    ) !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.52) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.62),
+    0 -1px 0 rgba(255, 255, 255, 0.18) !important;
+}
+
+.kiosk-container.theme-light .terms-modal-content {
+  color: rgba(51, 65, 85, 0.82) !important;
+}
+
+.kiosk-container.theme-light .terms-modal-note {
+  color: rgba(100, 116, 139, 0.82) !important;
+}
+
+.kiosk-container .manual-dni-modal-panel {
+  background: var(--ds-surface-base) !important;
+}
+
+.kiosk-container .manual-dni-modal-panel::before {
+  content: none !important;
+  display: none !important;
+}
+
+.kiosk-container.theme-light .manual-dni-modal-panel::before {
+  content: none !important;
+  display: none !important;
+}
+
+.kiosk-container .manual-dni-modal-panel::after,
+.kiosk-container.theme-light .manual-dni-modal-panel::after {
+  content: none !important;
+  display: none !important;
+}
+
+.kiosk-container .manual-dni-input {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.012)),
+    rgba(2, 6, 12, 0.34) !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+  color: rgba(248, 250, 252, 0.96) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.18),
+    0 10px 18px rgba(2, 6, 12, 0.1),
+    0 3px 6px rgba(2, 6, 12, 0.06) !important;
+}
+
+.kiosk-container .manual-dni-input::placeholder {
+  color: rgba(226, 232, 240, 0.28) !important;
+}
+
+.kiosk-container .manual-dni-input:focus {
+  border-color: rgb(var(--brand-red-rgb) / 0.34) !important;
+}
+
+.kiosk-container.theme-light .manual-dni-input {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.62)),
+    rgba(248, 250, 252, 0.92) !important;
+  border-color: rgba(203, 213, 225, 0.5) !important;
+  color: rgba(15, 23, 42, 0.96) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    inset 0 -2px 0 rgba(203, 213, 225, 0.12),
+    0 10px 16px rgba(148, 163, 184, 0.1),
+    0 3px 6px rgba(148, 163, 184, 0.06) !important;
+}
+
+.kiosk-container.theme-light .manual-dni-input::placeholder {
+  color: rgba(100, 116, 139, 0.46) !important;
+}
+
+.kiosk-container.theme-light .manual-dni-input:focus {
+  border-color: rgb(var(--brand-red-rgb) / 0.26) !important;
+}
+
+.kiosk-container .manual-dni-confirm-btn {
+  box-shadow:
+    0 12px 18px rgb(var(--brand-red-rgb) / 0.16),
+    0 3px 6px rgb(var(--brand-red-rgb) / 0.08),
+    inset 0 1px 0 rgba(251, 246, 249, 0.2),
+    inset 0 -2px 0 rgba(92, 18, 82, 0.12) !important;
+}
+
+.kiosk-container.theme-light .manual-dni-confirm-btn {
+  box-shadow:
+    0 10px 16px rgb(var(--brand-red-rgb) / 0.14),
+    0 3px 6px rgb(var(--brand-red-rgb) / 0.07),
+    inset 0 1px 0 rgba(251, 246, 249, 0.28),
+    inset 0 -2px 0 rgba(92, 18, 82, 0.1) !important;
+}
+
+/* Final override: manual DNI modal lighting must stay frontal, never diagonal */
+.kiosk-container .manual-dni-modal-panel {
+  box-shadow:
+    0 18px 28px rgba(2, 6, 12, 0.16),
+    0 4px 8px rgba(2, 6, 12, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.16) !important;
+}
+
+.kiosk-container.theme-light .manual-dni-modal-panel {
+  box-shadow:
+    0 16px 24px rgba(148, 163, 184, 0.12),
+    0 3px 6px rgba(148, 163, 184, 0.07),
+    inset 0 1px 0 rgba(255, 255, 255, 0.94),
+    inset 0 -2px 0 rgba(148, 163, 184, 0.1) !important;
+}
+
+.kiosk-container .manual-dni-confirm-btn--disabled {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.01)),
+    rgba(17, 24, 39, 0.92) !important;
+  color: rgba(248, 250, 252, 0.42) !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.04),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.22),
+    0 8px 14px rgba(2, 6, 12, 0.1),
+    0 2px 4px rgba(2, 6, 12, 0.06) !important;
+}
+
+.kiosk-container.theme-light .manual-dni-confirm-btn--disabled {
+  background:
+    linear-gradient(180deg, rgba(242, 246, 251, 0.98), rgba(231, 238, 248, 0.96)),
+    rgba(236, 243, 250, 0.94) !important;
+  color: rgba(100, 116, 139, 0.42) !important;
+  border-color: rgba(255, 255, 255, 0.7) !important;
+  box-shadow:
+    0 10px 16px rgba(148, 163, 184, 0.08),
+    0 2px 4px rgba(148, 163, 184, 0.05) !important;
+}
+
+.kiosk-container .manual-dni-confirm-btn--disabled *,
+.kiosk-container.theme-light .manual-dni-confirm-btn--disabled * {
+  color: inherit !important;
+  opacity: 1 !important;
+}
+
+.kiosk-container .manual-dni-confirm-btn {
+  background: var(--ds-cta-bg) !important;
+  color: var(--ds-cta-text) !important;
+  border-color: rgba(255, 255, 255, 0.16) !important;
+}
+
+.kiosk-container.theme-light .manual-dni-confirm-btn {
+  background: var(--ds-cta-bg) !important;
+  color: var(--ds-cta-text) !important;
+  border-color: rgba(255, 255, 255, 0.2) !important;
+}
+
+/* Final-final override: manual DNI cancel must beat generic button[type="button"] rules */
+.kiosk-container .manual-dni-modal-panel .manual-dni-cancel-btn,
+.kiosk-container .manual-dni-modal-panel .manual-dni-cancel-btn:hover,
+.kiosk-container .manual-dni-modal-panel .manual-dni-cancel-btn:focus-visible,
+.kiosk-container .manual-dni-modal-panel .manual-dni-cancel-btn:active {
+  --manual-cancel-bg: #1b2129;
+  --manual-cancel-text: #f8fafc;
+  --manual-cancel-border: rgba(255, 255, 255, 0.1);
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  background: var(--manual-cancel-bg) !important;
+  background-image: none !important;
+  color: var(--manual-cancel-text) !important;
+  border: 1px solid var(--manual-cancel-border) !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  filter: none !important;
+  transform: none !important;
+  outline: none !important;
+}
+
+.kiosk-container.theme-light .manual-dni-modal-panel .manual-dni-cancel-btn,
+.kiosk-container.theme-light .manual-dni-modal-panel .manual-dni-cancel-btn:hover,
+.kiosk-container.theme-light .manual-dni-modal-panel .manual-dni-cancel-btn:focus-visible,
+.kiosk-container.theme-light .manual-dni-modal-panel .manual-dni-cancel-btn:active {
+  --manual-cancel-bg: #eff5fb;
+  --manual-cancel-text: #1f2937;
+  --manual-cancel-border: rgba(203, 213, 225, 0.38);
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  background: var(--manual-cancel-bg) !important;
+  background-image: none !important;
+  color: var(--manual-cancel-text) !important;
+  border: 1px solid var(--manual-cancel-border) !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  filter: none !important;
+  transform: none !important;
+  outline: none !important;
+}
+
+.kiosk-container .manual-dni-modal-panel .manual-dni-cancel-btn *,
+.kiosk-container.theme-light .manual-dni-modal-panel .manual-dni-cancel-btn * {
+  color: inherit !important;
+  opacity: 1 !important;
+}
+
+.kiosk-container .manual-dni-cancel-btn,
+.kiosk-container .manual-dni-cancel-btn:hover,
+.kiosk-container .manual-dni-cancel-btn:focus-visible,
+.kiosk-container .manual-dni-cancel-btn:active,
+.theme-light .manual-dni-cancel-btn,
+.theme-light .manual-dni-cancel-btn:hover,
+.theme-light .manual-dni-cancel-btn:focus-visible,
+.theme-light .manual-dni-cancel-btn:active {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  position: relative !important;
+  z-index: 2 !important;
+  isolation: isolate !important;
+  overflow: hidden !important;
+  background: #eff5fb !important;
+  background-image: none !important;
+  color: #1f2937 !important;
+  border: 1px solid rgba(203, 213, 225, 0.38) !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  filter: none !important;
+  transform: none !important;
+  outline: none !important;
+}
+
+.kiosk-container:not(.theme-light) .manual-dni-cancel-btn,
+.kiosk-container:not(.theme-light) .manual-dni-cancel-btn:hover,
+.kiosk-container:not(.theme-light) .manual-dni-cancel-btn:focus-visible,
+.kiosk-container:not(.theme-light) .manual-dni-cancel-btn:active {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  background: #1b2129 !important;
+  color: #f8fafc !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  filter: none !important;
+  transform: none !important;
+  outline: none !important;
+}
+
+.kiosk-container .manual-dni-cancel-btn *,
+.theme-light .manual-dni-cancel-btn * {
+  color: inherit !important;
+  opacity: 1 !important;
+}
+
+.kiosk-container .manual-dni-cancel-btn::before,
+.kiosk-container .manual-dni-cancel-btn::after,
+.theme-light .manual-dni-cancel-btn::before,
+.theme-light .manual-dni-cancel-btn::after {
+  content: none !important;
+  display: none !important;
+}
+
+.kiosk-container .manual-dni-input-relief {
+  border: 1px solid rgb(var(--brand-red-rgb) / 0.16);
+  box-shadow:
+    8px 8px 16px rgba(2, 6, 12, 0.12),
+    -4px -4px 10px rgba(255, 255, 255, 0.04),
+    inset 1px 1px 0 rgba(255, 255, 255, 0.06),
+    inset -1px -1px 0 rgba(0, 0, 0, 0.16);
+}
+
+.kiosk-container.theme-light .manual-dni-input-relief {
+  box-shadow:
+    8px 8px 16px rgba(148, 163, 184, 0.14),
+    -5px -5px 12px rgba(255, 255, 255, 0.92),
+    inset 1px 1px 0 rgba(255, 255, 255, 0.96),
+    inset -1px -1px 0 rgba(148, 163, 184, 0.12);
+}
+
+.kiosk-container .success-printer-shell::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.08) 0%,
+    rgba(255, 255, 255, 0.025) 18%,
+    rgba(255, 255, 255, 0) 34%
+  );
+}
+
+.kiosk-container .success-printer-shell::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow: inset 0 -18px 24px rgba(0, 0, 0, 0.18);
+}
+
+.kiosk-container.theme-light .success-printer-shell::before {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.82) 0%,
+    rgba(255, 255, 255, 0.26) 20%,
+    rgba(255, 255, 255, 0) 38%
+  );
+}
+
+.kiosk-container.theme-light .success-printer-shell::after {
+  box-shadow: inset 0 -18px 24px rgba(148, 163, 184, 0.12);
+}
+
+
+
+
+/* Final override: ErrorModal typography + updated style language */
+.kiosk-container .error-modal-badge-text,
+.kiosk-container .error-modal-title,
+.kiosk-container .error-modal-message,
+.kiosk-container .error-modal-retry-btn,
+.kiosk-container .error-modal-secondary-btn {
+  font-family: var(--font-body) !important;
+  text-transform: none !important;
+}
+
+.kiosk-container::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(1200px 900px at 16% 8%, rgba(255, 255, 255, 0.72) 0%, rgba(248, 250, 252, 0) 64%),
+    radial-gradient(1100px 800px at 82% 86%, rgba(226, 232, 240, 0.36) 0%, rgba(226, 232, 240, 0) 62%),
+    linear-gradient(180deg, #f4f7fb 0%, #eef3f9 50%, #e3ebf4 100%);
+  opacity: 0;
+  transition:
+    opacity 1400ms cubic-bezier(0.22, 0.61, 0.36, 1),
+    filter 1400ms cubic-bezier(0.22, 0.61, 0.36, 1);
+  z-index: -1;
+  pointer-events: none;
+}
+
+.kiosk-container::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.16), rgba(15, 23, 42, 0.1));
+  opacity: 0;
+  transition:
+    opacity 1400ms cubic-bezier(0.22, 0.61, 0.36, 1),
+    background 1400ms cubic-bezier(0.22, 0.61, 0.36, 1);
+  z-index: -1;
+  pointer-events: none;
+}
+
+.kiosk-container.theme-light {
+  color-scheme: light;
+  color: #1f2937;
+}
+
+.kiosk-container.theme-light::before {
+  opacity: 0.92;
+}
+
+
+.kiosk-container .error-modal-badge-text {
+  font-weight: 700 !important;
+  letter-spacing: 0.06em !important;
+}
+
+.kiosk-container .error-modal-title {
+  font-weight: 700 !important;
+  letter-spacing: 0.01em !important;
+  color: var(--ds-text-high) !important;
+}
+
+.kiosk-container .error-modal-message {
+  font-weight: 500 !important;
+  color: var(--ds-text-mid) !important;
+  max-width: 44rem;
+}
+
+.kiosk-container .error-modal-retry-btn {
+  font-weight: 700 !important;
+  letter-spacing: 0.08em !important;
+}
+
+.kiosk-container .error-modal-secondary-btn {
+  font-weight: 600 !important;
+  letter-spacing: 0.02em !important;
+  text-decoration-thickness: 1.5px !important;
+}
+
+.kiosk-container .error-modal-panel {
+  max-width: 60rem;
+}
+
+.kiosk-container .session-timeout-modal-overlay {
+  background: var(--ds-overlay-bg) !important;
+  backdrop-filter: blur(14px);
+  animation: session-timeout-overlay-in 360ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.kiosk-container .session-timeout-modal-panel {
+  position: relative;
+  background: var(--ds-surface-base) !important;
+  border: 1px solid var(--ds-border-soft) !important;
+  box-shadow:
+    0 20px 32px rgba(2, 6, 12, 0.18),
+    0 4px 10px rgba(2, 6, 12, 0.09),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.18) !important;
+  transform-origin: top right;
+  animation: session-timeout-panel-arrive 620ms cubic-bezier(0.18, 0.88, 0.22, 1) both;
+}
+
+.kiosk-container .session-timeout-modal-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    circle at 50% 0%,
+    rgba(255, 255, 255, 0.08),
+    rgba(255, 255, 255, 0.02) 34%,
+    rgba(255, 255, 255, 0) 62%
+  );
+  pointer-events: none;
+}
+
+.kiosk-container .session-timeout-modal-panel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 -18px 26px rgba(0, 0, 0, 0.16);
+  pointer-events: none;
+}
+
+.kiosk-container .session-timeout-modal-accent {
+  background: radial-gradient(
+    circle at 50% 0%,
+    rgb(var(--brand-red-rgb) / 0.16),
+    rgb(var(--brand-red-rgb) / 0.04) 34%,
+    rgb(var(--brand-red-rgb) / 0) 60%
+  );
+}
+
+.kiosk-container .session-timeout-modal-icon-shell,
+.kiosk-container .session-timeout-modal-chip {
+  box-shadow:
+    0 12px 18px rgba(2, 6, 12, 0.12),
+    0 3px 6px rgba(2, 6, 12, 0.07),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.14) !important;
+}
+
+.kiosk-container .session-timeout-modal-icon-shell {
+  color: var(--brand-red-core) !important;
+  background: linear-gradient(145deg, rgb(var(--brand-red-rgb) / 0.14), rgb(var(--brand-red-rgb) / 0.06)) !important;
+  border-color: rgb(var(--brand-red-rgb) / 0.26) !important;
+}
+
+.kiosk-container .session-timeout-modal-chip {
+  color: var(--ds-text-mid) !important;
+  background: rgba(255, 255, 255, 0.04) !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+.kiosk-container .session-timeout-modal-chip-accent,
+.kiosk-container .session-timeout-modal-title {
+  color: var(--ds-text-high) !important;
+}
+
+.kiosk-container .session-timeout-modal-chip-accent {
+  color: var(--brand-red-core) !important;
+}
+
+.kiosk-container .session-timeout-modal-message {
+  color: var(--ds-text-mid) !important;
+}
+
+.kiosk-container .session-timeout-modal-continue-btn {
+  width: 100%;
+  background: var(--ds-cta-bg) !important;
+  color: var(--ds-cta-text) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  box-shadow: var(--ds-shadow-cta) !important;
+}
+
+.kiosk-container .session-timeout-modal-continue-btn * {
+  color: var(--ds-cta-text) !important;
+}
+
+.kiosk-container.theme-light .session-timeout-modal-panel {
+  box-shadow:
+    0 18px 28px rgba(148, 163, 184, 0.14),
+    0 4px 10px rgba(148, 163, 184, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.94),
+    inset 0 -2px 0 rgba(148, 163, 184, 0.1) !important;
+}
+
+.kiosk-container.theme-light .session-timeout-modal-panel::before {
+  background: radial-gradient(
+    circle at 50% 0%,
+    rgba(255, 255, 255, 0.92),
+    rgba(255, 255, 255, 0.26) 36%,
+    rgba(255, 255, 255, 0) 64%
+  );
+}
+
+.kiosk-container.theme-light .session-timeout-modal-panel::after {
+  box-shadow: inset 0 -18px 24px rgba(148, 163, 184, 0.1);
+}
+
+.kiosk-container.theme-light .session-timeout-modal-accent {
+  background: radial-gradient(
+    circle at 50% 0%,
+    rgb(var(--brand-red-rgb) / 0.12),
+    rgb(var(--brand-red-rgb) / 0.03) 32%,
+    rgb(var(--brand-red-rgb) / 0) 58%
+  );
+}
+
+.kiosk-container.theme-light .session-timeout-modal-icon-shell,
+.kiosk-container.theme-light .session-timeout-modal-chip {
+  box-shadow:
+    0 10px 16px rgba(148, 163, 184, 0.12),
+    0 3px 6px rgba(148, 163, 184, 0.07),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    inset 0 -2px 0 rgba(148, 163, 184, 0.08) !important;
+}
+
+.kiosk-container.theme-light .session-timeout-modal-chip {
+  color: #475569 !important;
+  background: rgba(255, 255, 255, 0.78) !important;
+  border-color: rgba(148, 163, 184, 0.22) !important;
+}
+
+@keyframes session-timeout-overlay-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes session-timeout-panel-arrive {
+  0% {
+    opacity: 0;
+    transform: translate3d(240px, -150px, 0) scale(0.72);
+  }
+  54% {
+    opacity: 1;
+    transform: translate3d(-10px, 10px, 0) scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+/* Final crossfade override: neutral transitional lighting to avoid hard edge jumps */
+/* Simplified theme transition (final override) */
+.kiosk-container,
+.kiosk-container::before,
+.kiosk-container::after {
+  transition:
+    background-color 520ms cubic-bezier(0.25, 0.1, 0.25, 1),
+    background 520ms cubic-bezier(0.25, 0.1, 0.25, 1),
+    color 520ms cubic-bezier(0.25, 0.1, 0.25, 1),
+    opacity 520ms cubic-bezier(0.25, 0.1, 0.25, 1),
+    border-color 520ms cubic-bezier(0.25, 0.1, 0.25, 1),
+    box-shadow 520ms cubic-bezier(0.25, 0.1, 0.25, 1),
+    filter 520ms cubic-bezier(0.25, 0.1, 0.25, 1) !important;
+}
+
+.kiosk-container :is(
+  .kiosk-card,
+  .kiosk-pressable,
+  .home-control-chip,
+  .logo-chip,
+  .kiosk-header-text,
+  .kiosk-subtext,
+  .home-scan-zone,
+  .home-scan-reader,
+  .home-scan-treatment,
+  .home-guide-card,
+  .home-start-btn,
+  .raffle-available-card,
+  .confirmation-info-card,
+  .confirmation-prize-panel,
+  .terms-modal-panel,
+  .manual-dni-modal-panel,
+  .help-modal-panel,
+  .error-modal-panel,
+  .status-loader__panel
+) {
+  transition:
+    background-color 520ms cubic-bezier(0.25, 0.1, 0.25, 1),
+    background 520ms cubic-bezier(0.25, 0.1, 0.25, 1),
+    color 520ms cubic-bezier(0.25, 0.1, 0.25, 1),
+    border-color 520ms cubic-bezier(0.25, 0.1, 0.25, 1),
+    box-shadow 520ms cubic-bezier(0.25, 0.1, 0.25, 1),
+    opacity 520ms cubic-bezier(0.25, 0.1, 0.25, 1),
+    filter 520ms cubic-bezier(0.25, 0.1, 0.25, 1) !important;
+}
+
+.kiosk-container :is(
+  .kiosk-card,
+  .home-control-chip,
+  .logo-chip,
+  .terms-modal-panel,
+  .manual-dni-modal-panel,
+  .help-modal-panel,
+  .error-modal-panel,
+  .confirmation-info-card,
+  .confirmation-prize-panel
+)::before,
+.kiosk-container :is(
+  .kiosk-card,
+  .home-control-chip,
+  .logo-chip,
+  .terms-modal-panel,
+  .manual-dni-modal-panel,
+  .help-modal-panel,
+  .error-modal-panel,
+  .confirmation-info-card,
+  .confirmation-prize-panel
+)::after {
+  transition:
+    background-color 520ms cubic-bezier(0.25, 0.1, 0.25, 1),
+    background 520ms cubic-bezier(0.25, 0.1, 0.25, 1),
+    opacity 520ms cubic-bezier(0.25, 0.1, 0.25, 1),
+    border-color 520ms cubic-bezier(0.25, 0.1, 0.25, 1),
+    box-shadow 520ms cubic-bezier(0.25, 0.1, 0.25, 1),
+    filter 520ms cubic-bezier(0.25, 0.1, 0.25, 1) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kiosk-container,
+  .kiosk-container *,
+  .kiosk-container::before,
+  .kiosk-container::after {
+    transition: none !important;
+  }
+
+  /* Collapse decorative animation to a single static frame. This covers the
+     large-area motion that actually triggers vestibular symptoms on this
+     kiosk: the 8s rotating gold gradient, the 7s shimmer sweep, the bobbing
+     hero chevron, and the six scan-gesture keyframes — none of which were
+     covered by the transition-only rule above. */
+  .kiosk-container *,
+  .kiosk-container::before,
+  .kiosk-container::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+
+  /* Loading spinners are status, not decoration: they are the only signal
+     that a tap registered. They keep running. */
+  .kiosk-container .animate-spin,
+  .kiosk-container .kiosk-radiant-spinner,
+  .kiosk-container [class*="animate-spin"] {
+    animation-duration: 0.9s !important;
+    animation-iteration-count: infinite !important;
+  }
+}
+
+
+
+

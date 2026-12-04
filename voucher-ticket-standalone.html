@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Voucher Ticket NCA</title>
+    <style>
+      :root {
+        --ticket-width: 80mm;
+        --ticket-bg: #ffffff;
+        --ticket-ink: #111827;
+        --ticket-muted: #6b7280;
+        --ticket-border: #303030;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+        padding: 24px;
+        background: #e5e7eb;
+        font-family: Arial, sans-serif;
+        color: var(--ticket-ink);
+      }
+
+      .voucher-ticket {
+        width: var(--ticket-width);
+        background: var(--ticket-bg);
+        color: var(--ticket-ink);
+        padding: 0 3mm 4.5mm;
+      }
+
+      .voucher-ticket__safe--top {
+        height: 3.5mm;
+      }
+
+      .voucher-ticket__safe--bottom {
+        height: 5.5mm;
+      }
+
+      .voucher-ticket__logo-wrap {
+        display: flex;
+        justify-content: center;
+        margin-bottom: 2mm;
+        margin-top: 10mm;
+      }
+
+      .voucher-ticket__logo {
+        width: 46mm;
+        height: auto;
+        display: block;
+      }
+
+      .voucher-ticket__qr-wrap {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1.2mm;
+        margin-bottom: 2.2mm;
+      }
+
+      .voucher-ticket__qr {
+        width: 39mm;
+        height: 39mm;
+        display: block;
+        object-fit: contain;
+      }
+
+      .voucher-ticket__code {
+        margin: 0;
+        font-size: 8.5pt;
+        font-weight: 900;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .voucher-ticket__section {
+        text-align: center;
+      }
+
+      .voucher-ticket__section--event {
+        border: 1px solid var(--ticket-border);
+        background: #ffffff;
+        border-radius: 2mm;
+        padding: 2.2mm 1.8mm 2.4mm;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.8mm;
+      }
+
+      .voucher-ticket__label {
+        margin: 0 0 0.8mm;
+        font-size: 7pt;
+        color: var(--ticket-muted);
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        font-weight: 800;
+        line-height: 1.05;
+      }
+
+      .voucher-ticket__event-name,
+      .voucher-ticket__prize,
+      .voucher-ticket__holder {
+        margin: 0;
+        font-weight: 900;
+        text-transform: uppercase;
+        line-height: 1.08;
+        text-align: center;
+      }
+
+      .voucher-ticket__event-name {
+        margin-bottom: 0.2mm;
+      }
+
+      .voucher-ticket__event-date {
+        margin: 0;
+        display: block;
+        width: 100%;
+        border: 1px solid #2f2f2f;
+        border-radius: 999px;
+        padding: 1.3mm 2mm 1.1mm;
+        font-weight: 900;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        line-height: 1.05;
+        text-align: center;
+        background: #ffffff;
+      }
+
+      .voucher-ticket__event-time {
+        margin: 0.3mm 0 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 58%;
+        max-width: 88%;
+        border: 1px solid rgba(47, 47, 47, 0.72);
+        border-radius: 999px;
+        padding: 0.9mm 1.8mm 0.8mm;
+        font-size: 7.4pt;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        line-height: 1.05;
+        text-align: center;
+        background: #ffffff;
+      }
+
+      .voucher-ticket__divider {
+        width: 100%;
+        height: 2px;
+        margin: 2mm 0;
+        background-image: repeating-linear-gradient(
+          to right,
+          #9ca3af 0,
+          #9ca3af 3mm,
+          transparent 3mm,
+          transparent 5.2mm
+        );
+      }
+
+      .voucher-ticket__expiry {
+        margin-top: 1.2mm;
+      }
+
+      .ticket-date-row {
+        margin: 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 3mm;
+        font-size: 7.8pt;
+        font-weight: 900;
+        text-transform: uppercase;
+      }
+
+      .ticket-date-value {
+        font-size: 9.4pt;
+      }
+
+      .voucher-ticket__prize,
+      .voucher-ticket__holder {
+        font-size: 14pt;
+      }
+
+      .voucher-ticket__dni {
+        margin: 0.7mm 0 0;
+        font-size: 10pt;
+        font-weight: 900;
+      }
+
+      .voucher-ticket__divider--final {
+        margin-bottom: 0;
+      }
+
+      @page {
+        size: 80mm auto;
+        margin: 0;
+      }
+
+      @media print {
+        body {
+          min-height: 0;
+          height: auto;
+          display: block;
+          background: #fff;
+          padding: 0;
+          margin: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <article class="voucher-ticket">
+      <div class="voucher-ticket__safe--top" aria-hidden="true"></div>
+
+      <div class="voucher-ticket__logo-wrap">
+        <img
+          class="voucher-ticket__logo"
+          src="/assets/images/NCALogo.png"
+          alt="Nuevo Casino Alberdi"
+        />
+      </div>
+
+      <div class="voucher-ticket__qr-wrap">
+        <img
+          class="voucher-ticket__qr"
+          src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=AB12CD34EF&margin=0"
+          alt="QR Voucher"
+        />
+        <p class="voucher-ticket__code">AB12CD34EF</p>
+      </div>
+
+      <div class="voucher-ticket__section voucher-ticket__section--event">
+        <p class="voucher-ticket__label">EVENTO</p>
+        <p class="voucher-ticket__event-name">TOTEM PRUEBA CPD</p>
+        <p class="voucher-ticket__event-date">FECHA: 12/03/2026</p>
+        <p class="voucher-ticket__event-time">HORA: 18:42</p>
+      </div>
+
+      <div class="voucher-ticket__divider"></div>
+
+      <div class="voucher-ticket__section">
+        <p class="voucher-ticket__label">PREMIO</p>
+        <p class="voucher-ticket__prize">TICKET $40.000</p>
+      </div>
+
+      <div class="voucher-ticket__expiry">
+        <p class="ticket-date-row">
+          VENCE:
+          <span class="ticket-date-value">13/03/2026</span>
+        </p>
+      </div>
+
+      <div class="voucher-ticket__divider"></div>
+
+      <div class="voucher-ticket__section">
+        <p class="voucher-ticket__label">TITULAR</p>
+        <p class="voucher-ticket__holder">JUAN PEREZ</p>
+        <p class="voucher-ticket__dni">DNI: 12345678</p>
+      </div>
+
+      <div class="voucher-ticket__divider voucher-ticket__divider--final"></div>
+      <div class="voucher-ticket__safe--bottom" aria-hidden="true"></div>
+    </article>
+  </body>
+</html>
