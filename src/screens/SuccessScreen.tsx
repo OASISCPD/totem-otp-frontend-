@@ -24,6 +24,7 @@ interface SuccessScreenProps {
   voucher?: VoucherData | null;
   secondaryVoucher?: VoucherData | null;
   noticeMessage?: string | null;
+  simulatePrinting?: boolean;
   logoSrc: string;
   onDone: () => void;
   onShowGoodbye: () => void;
@@ -68,6 +69,7 @@ const PORTRAIT_TICKET_WIDTH_MM = 80;
 const LANDSCAPE_TICKET_WIDTH_MM = 55;
 
 interface SuccessPrintEngineInput {
+  simulatePrinting: boolean;
   type: "enrollment" | "checkin";
   voucher?: VoucherData | null;
   secondaryVoucher?: VoucherData | null;
@@ -76,6 +78,7 @@ interface SuccessPrintEngineInput {
 }
 
 function useSuccessPrintEngine({
+  simulatePrinting,
   type,
   voucher,
   secondaryVoucher,
@@ -130,7 +133,7 @@ function useSuccessPrintEngine({
     printingVoucher: VoucherData | null | undefined,
     onComplete: () => void,
   ) => {
-    if (isPhysicalTitoTicket(printingVoucher)) {
+    if (simulatePrinting || isPhysicalTitoTicket(printingVoucher)) {
       return scheduleTimeout(onComplete, printEjectDuration);
     }
     if (printingVoucher?.tipo_premio === "CASHABLE") {
@@ -168,7 +171,7 @@ function useSuccessPrintEngine({
       cancelFallback();
       window.removeEventListener("afterprint", afterPrint);
     };
-  }, [printEjectDuration]);
+  }, [printEjectDuration, simulatePrinting]);
 
   const retryPrint = useCallback(() => {
     hasQueuedPrintRef.current = false;
@@ -493,6 +496,7 @@ export const SuccessScreen: React.FC<SuccessScreenProps> = ({
   voucher,
   secondaryVoucher,
   noticeMessage,
+  simulatePrinting = false,
   logoSrc,
   onDone,
   onShowGoodbye,
@@ -514,6 +518,7 @@ export const SuccessScreen: React.FC<SuccessScreenProps> = ({
     printError,
     retryPrint,
   } = useSuccessPrintEngine({
+    simulatePrinting,
     type,
     voucher,
     secondaryVoucher,
@@ -652,7 +657,7 @@ export const SuccessScreen: React.FC<SuccessScreenProps> = ({
           ticketSizeVariant={ticketSizeVariant}
         />
 
-        {isPrintableFlow && (
+        {isPrintableFlow && !simulatePrinting && (
           <div
             className={`w-full flex justify-center px-4 mt-4 md:mt-6${
               activeVoucher?.tipo_premio === "CASHABLE" || isPhysicalTitoTicket(activeVoucher)

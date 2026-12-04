@@ -39,6 +39,7 @@ interface Prize {
 
 interface ConfirmationScreenProps {
   cashable?: boolean;
+  localPrizeResponse?: PrizeResponse;
   participantName: string;
   participantDni?: string;
   campaignId: string;
@@ -92,6 +93,7 @@ const ConfirmButton: React.FC<ConfirmButtonProps> = ({
 
 export const ConfirmationScreen: React.FC<ConfirmationScreenProps> = ({
   cashable = false,
+  localPrizeResponse,
   participantName,
   participantDni = "",
   campaignId,
@@ -118,16 +120,17 @@ export const ConfirmationScreen: React.FC<ConfirmationScreenProps> = ({
   const confirmDelayTimeoutRef = useRef<number | null>(null);
 
   useEffect(() => {
-    if (!isGen2TicketPrintingEnabledForSite()) return undefined;
-    void loadGen2Printer().catch((reason) => {
-      console.warn("[Gen2] No se pudo precargar la librería de impresión", reason);
-    });
+    if (!localPrizeResponse && isGen2TicketPrintingEnabledForSite()) {
+      void loadGen2Printer().catch((reason) => {
+        console.warn("[Gen2] No se pudo precargar la librería de impresión", reason);
+      });
+    }
     return () => {
       if (confirmDelayTimeoutRef.current !== null) {
         window.clearTimeout(confirmDelayTimeoutRef.current);
       }
     };
-  }, []);
+  }, [localPrizeResponse]);
 
   const normalizedParticipantDni = participantDni.trim();
   const qrLocalQueryKey = qrLocalPrize
@@ -144,9 +147,9 @@ export const ConfirmationScreen: React.FC<ConfirmationScreenProps> = ({
     cashable && !qrAccionWebCode && !qrLocalPrize;
 
   const {
-    data: prizeResponse = { prizes: [], premio_compuesto: 0, tiene_config: false },
-    isLoading,
-    error,
+    data: remotePrizes,
+    isLoading: isLoadingRemote,
+    error: remoteError,
   } = useQuery({
     queryKey: qrAccionWebCode
       ? ["prizes", "qr-web", qrAccionWebCode]
@@ -164,12 +167,12 @@ export const ConfirmationScreen: React.FC<ConfirmationScreenProps> = ({
               campaignId,
               normalizedParticipantDni || undefined,
             ),
-    enabled: qrAccionWebCode
+    enabled: !localPrizeResponse && (qrAccionWebCode
       ? Boolean(qrAccionWebCode.trim())
       : qrLocalPrize
         ? Boolean(qrLocalPrize.campaignCode && qrLocalPrize.prizeId > 0)
         : Boolean(campaignId) &&
-          (!needsDniForCampaignPrizes || Boolean(normalizedParticipantDni)),
+          (!needsDniForCampaignPrizes || Boolean(normalizedParticipantDni))),
     retry: false,
     refetchOnWindowFocus: false,
     refetchOnReconnect: false,
@@ -178,6 +181,10 @@ export const ConfirmationScreen: React.FC<ConfirmationScreenProps> = ({
     gcTime: 0,
     refetchOnMount: "always",
   });
+
+  const prizeResponse = localPrizeResponse ?? remotePrizes ?? { prizes: [], premio_compuesto: 0, tiene_config: false };
+  const isLoading = !localPrizeResponse && isLoadingRemote;
+  const error = localPrizeResponse ? null : remoteError;
 
   useEffect(() => {
     setSelectedPrizeIds([]);
@@ -273,8 +280,9 @@ export const ConfirmationScreen: React.FC<ConfirmationScreenProps> = ({
     const selectedPrizes = effectiveSelectedPrizeIds
       .map((id) => prizes.find((prize) => prize.id_premio === id))
       .filter((prize): prize is Prize => Boolean(prize));
+    const useGen2 = !localPrizeResponse && isGen2TicketPrintingEnabledForSite();
     const hasTicketPrize =
-      isGen2TicketPrintingEnabledForSite() &&
+      useGen2 &&
       selectedPrizes.some((prize) => Number(prize.es_ticket ?? 0) === 1);
 
     console.groupCollapsed("[conversion] Premios a convertir");
@@ -312,7 +320,7 @@ export const ConfirmationScreen: React.FC<ConfirmationScreenProps> = ({
         confirmDelayTimeoutRef.current = window.setTimeout(() => {
           onConfirm(
             effectiveSelectedPrizeIds,
-            isGen2TicketPrintingEnabledForSite()
+            useGen2
               ? selectedPrizes
                   .filter((prize) => Number(prize.es_ticket ?? 0) === 1)
                   .map((prize) => prize.id_premio)

@@ -25,6 +25,7 @@ import {
 } from "./home/HomeScreenParts";
 
 interface HomeScreenProps {
+  additionalActions?: React.ReactNode;
   onStart: () => void;
   onHelp: () => void;
   onClearScanData: () => void;
@@ -55,6 +56,7 @@ interface HomeScreenProps {
 }
 
 export const HomeScreen: React.FC<HomeScreenProps> = ({
+  additionalActions,
   onStart,
   onHelp,
   onClearScanData,
@@ -252,7 +254,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
  */
   return (
     <div
-      className="kiosk-page home-page"
+      className={`kiosk-page home-page${additionalActions ? " !overflow-y-auto" : ""}`}
       onClickCapture={handleHomeIdleCapture}
       onKeyDownCapture={(event) => {
         if (event.key === "Enter" || event.key === " ") handleHomeIdleCapture(event);
@@ -308,6 +310,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
           theme={theme}
           vipBalance={vipBalance}
         />
+        {additionalActions}
       </div>
 
       {/* Footer temporalmente oculto (estado + ayuda) */}

@@ -5,10 +5,10 @@ import react from "@vitejs/plugin-react";
 export default defineConfig({
   plugins: [react()],
   base: "/",
+  envDir: false,
   server: {
-    host: true, // escucha en 0.0.0.0, accesible desde la red (ej: 10.3.51.132)
+    host: "127.0.0.1",
     port: 5173,
     strictPort: true,
-    allowedHosts: [".ngrok-free.dev", "10.3.51.190", "localhost"],
   },
 });

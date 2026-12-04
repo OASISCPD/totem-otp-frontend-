@@ -4,8 +4,6 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "sync-tito-printer": "node scripts/sync-tito-printer.mjs",
-    "predev": "npm run sync-tito-printer",
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "eslint .",

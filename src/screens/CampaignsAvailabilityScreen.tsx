@@ -1,6 +1,6 @@
 import { formatCampaignMessage } from "../utils/campaignMessage";
 import { CampaignInscribeButton } from "../components/CampaignInscribeButton";
-import React, { useState } from "react";
+import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import {
   FaArrowLeft,
@@ -20,6 +20,7 @@ import { useTapCooldown } from "../hooks/useTapCooldown";
 import {
   useCampaignAvailability,
   type CampaignAvailabilityItem,
+  type CampaignAvailabilityResponse,
 } from "../hooks/useCampaignAvailability";
 import { filterCampanasForTotemList } from "../utils/campaignAvailabilityVisibility";
 
@@ -143,22 +144,30 @@ function CampaignHistory({ userDni }: { userDni: string }) {
   </div>;
 }
 
-export const CampaignsAvailabilityScreen: React.FC<CampaignsAvailabilityScreenProps> = ({
+export function CampaignsAvailabilityScreen(props: CampaignsAvailabilityScreenProps) {
+  const availability = useCampaignAvailability(props.userDni, props.apiVersion);
+  return <CampaignsAvailabilityView {...props} availability={availability} />;
+}
+
+export function CampaignsAvailabilityView({
   userDni,
   userName,
-  apiVersion = "v1",
   onBack,
   onSelect,
   onClearScanData,
   hasScanData,
   secondsLeft,
   isLingering,
-}) => {
+  availability: { data, loading, error },
+  showHistory = true,
+}: CampaignsAvailabilityScreenProps & {
+  availability: { data: CampaignAvailabilityResponse | null; loading: boolean; error: string | null };
+  showHistory?: boolean;
+}) {
   const backTap = useTapCooldown(800);
   const selectTap = useTapCooldown(800);
   const [historyOpen, setHistoryOpen] = useState(false);
   const [historyRequested, setHistoryRequested] = useState(false);
-  const { data, loading, error } = useCampaignAvailability(userDni, apiVersion);
 
   const campanas =
     filterCampanasForTotemList(data?.campanas ?? []).slice().sort((a, b) => {
@@ -269,7 +278,7 @@ export const CampaignsAvailabilityScreen: React.FC<CampaignsAvailabilityScreenPr
               )}
             </>
           ) : null}
-          <section className="pt-6">
+          {showHistory && <section className="pt-6">
             <button type="button" aria-expanded={historyOpen} aria-controls="campaign-history" onClick={() => { setHistoryRequested(true); setHistoryOpen(open => !open); }} className="kiosk-history-toggle-header flex items-center gap-4 mb-6 w-full min-h-16">
               <span className="kiosk-history-toggle-header__divider flex-1" />
               <span className="kiosk-history-toggle-header__title">Historial</span>
@@ -279,9 +288,9 @@ export const CampaignsAvailabilityScreen: React.FC<CampaignsAvailabilityScreenPr
             <div id="campaign-history" className={`kiosk-history-animated-wrapper ${historyOpen ? "open" : ""}`} aria-hidden={!historyOpen} inert={!historyOpen}>
               <div className="kiosk-history-animated-inner">{historyRequested && <CampaignHistory key={userDni} userDni={userDni} />}</div>
             </div>
-          </section>
+          </section>}
         </div>
       </div>
     </div>
   );
-};
+}
