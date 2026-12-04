@@ -220,9 +220,10 @@ export function useKioskController() {
   const [domainInfo, setDomainInfo] = useState(() => getDomainInfo());
   const initialToken = getAuthToken();
   const [currentScreen, setCurrentScreen] = useState<AppState>(
-    initialToken ? "HOME" : "LOGIN",
+    "HOME",
   );
-  const [isAuthenticated, setIsAuthenticated] = useState(Boolean(initialToken));
+  // Demo deployment: bypass the kiosk login and open directly at the home screen.
+  const [isAuthenticated, setIsAuthenticated] = useState(true);
   const [selectedRaffle, setSelectedRaffle] = useState<SelectedRaffle | null>(
     null,
   );
@@ -581,7 +582,7 @@ export function useKioskController() {
     const idleSeconds = msToSeconds(idleMs);
     debugFlow("reset_session", { isAuthenticated });
     clearSessionTimeoutPrompt();
-    setCurrentScreen(isAuthenticated ? "HOME" : "LOGIN");
+    setCurrentScreen("HOME");
     setSelectedRaffle(null);
     setCreatedVoucher(null);
     setSecondaryVoucher(null);
@@ -2210,8 +2211,8 @@ export function useKioskController() {
     clearAuthToken();
     clearTotemSession();
     setAuthSessionUserName(null);
-    setIsAuthenticated(false);
-    setCurrentScreen("LOGIN");
+    setIsAuthenticated(true);
+    setCurrentScreen("HOME");
     setSelectedRaffle(null);
     setIsScanned(false);
     setHasAcceptedTerms(false);
