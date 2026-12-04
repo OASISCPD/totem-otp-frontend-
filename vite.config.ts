@@ -5,10 +5,6 @@ import react from "@vitejs/plugin-react";
 export default defineConfig({
   plugins: [react()],
   base: "/",
-  build: {
-    outDir: "../backend/dist",
-    emptyOutDir: true,
-  },
   server: {
     host: true, // escucha en 0.0.0.0, accesible desde la red (ej: 10.3.51.132)
     port: 5173,
